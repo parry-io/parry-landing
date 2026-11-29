@@ -1,6 +1,7 @@
 import React from "react";
 
 import { SiteFooter, SiteNav } from "./SiteChrome";
+import { SUBPROCESSORS, SUBPROCESSOR_CHANGES } from "./subprocessors";
 
 /**
  * Shared shell for every standing page (/trust, /sla, /status, /changelog, /careers,
@@ -119,5 +120,35 @@ export function Td({ children }: { children: React.ReactNode }) {
 export function TdKey({ children }: { children: React.ReactNode }) {
   return (
     <td className="p-3 align-top font-medium text-[var(--landing-text-primary)]">{children}</td>
+  );
+}
+
+/** The public sub-processor table. /trust and /privacy both render it from one array. */
+export function SubprocessorTable() {
+  return (
+    <Table head={["Sub-processor", "Purpose", "Location", "Transfer safeguard"]}>
+      {SUBPROCESSORS.map((s) => (
+        <tr key={s.name}>
+          <TdKey>{s.name}</TdKey>
+          <Td>{s.purpose}</Td>
+          <Td>{s.location}</Td>
+          <Td>{s.safeguard}</Td>
+        </tr>
+      ))}
+    </Table>
+  );
+}
+
+/** Public change log of the sub-processor list, newest first. */
+export function SubprocessorChanges() {
+  return (
+    <Table head={["Date", "Change"]}>
+      {SUBPROCESSOR_CHANGES.map((c) => (
+        <tr key={c.date}>
+          <TdKey>{c.date}</TdKey>
+          <Td>{c.change}</Td>
+        </tr>
+      ))}
+    </Table>
   );
 }

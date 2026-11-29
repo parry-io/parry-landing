@@ -16,8 +16,8 @@ export default function SlaPage() {
       title="Service Level Agreement"
       meta={
         <>
-          <Meta label="Effective Date" value="August 16, 2026" />
-          <Meta label="Version" value="1.0" />
+          <Meta label="Effective Date" value="November 29, 2026" />
+          <Meta label="Version" value="1.1" />
           <Meta label="Applies to" value="app.parry-io.com and the Parry API" />
         </>
       }
@@ -46,12 +46,12 @@ export default function SlaPage() {
         <H3>Definitions</H3>
         <Ul>
           <li>
-            <strong>Downtime</strong> — a period in which the service returns errors, or fails to
+            <strong>Downtime</strong>: a period in which the service returns errors, or fails to
             respond, to requests that would otherwise succeed, as observed by our external
             availability monitoring.
           </li>
           <li>
-            <strong>Measurement</strong> — availability is measured by an independent external
+            <strong>Measurement</strong>: availability is measured by an independent external
             monitor that requests the service on a fixed interval from outside our infrastructure.
             Two consecutive failed checks open a Downtime period; the first successful check closes
             it.
@@ -82,25 +82,25 @@ export default function SlaPage() {
         </P>
         <Table head={["Severity", "Definition", "First response", "Update cadence"]}>
           <tr>
-            <TdKey>1 — Critical</TdKey>
+            <TdKey>1 · Critical</TdKey>
             <Td>The service is unavailable, or customer data is at risk, for all users</Td>
             <Td>2 hours, 24×7</Td>
             <Td>Every 4 hours until resolved</Td>
           </tr>
           <tr>
-            <TdKey>2 — High</TdKey>
+            <TdKey>2 · High</TdKey>
             <Td>A core function is unusable and there is no workaround</Td>
             <Td>1 business day</Td>
             <Td>Daily</Td>
           </tr>
           <tr>
-            <TdKey>3 — Normal</TdKey>
+            <TdKey>3 · Normal</TdKey>
             <Td>A function is impaired, or a workaround exists</Td>
             <Td>2 business days</Td>
             <Td>As progress is made</Td>
           </tr>
           <tr>
-            <TdKey>4 — Low</TdKey>
+            <TdKey>4 · Low</TdKey>
             <Td>Question, documentation issue, or feature request</Td>
             <Td>5 business days</Td>
             <Td>As progress is made</Td>
@@ -118,7 +118,7 @@ export default function SlaPage() {
           administrative contact <strong>by email</strong>. Email is the committed channel.
         </P>
         <Ul>
-          <li>Severity 1 and 2 incidents are notified within 30 minutes of confirmation.</li>
+          <li>Severity 1 incidents are notified within 30 minutes of confirmation, and Severity 2 incidents within one business day.</li>
           <li>Updates follow the cadence in section 3 until the incident is resolved.</li>
           <li>
             A root cause analysis is provided for every Severity 1 incident within five business
@@ -149,8 +149,8 @@ export default function SlaPage() {
           customer data:
         </P>
         <Table head={["Objective", "Target"]}>
-          <tr><TdKey>Recovery Point Objective (RPO)</TdKey><Td>1 hour — point-in-time recovery is continuously available</Td></tr>
-          <tr><TdKey>Recovery Time Objective (RTO)</TdKey><Td>4 hours for a full restore of the primary datastore</Td></tr>
+          <tr><TdKey>Recovery Point Objective (RPO)</TdKey><Td>5 minutes, with continuous point-in-time recovery</Td></tr>
+          <tr><TdKey>Recovery Time Objective (RTO)</TdKey><Td>2 hours to restore the core platform</Td></tr>
           <tr><TdKey>Backup retention</TdKey><Td>35 days of automated daily backups</Td></tr>
           <tr><TdKey>Redundancy</TdKey><Td>Synchronous standby in a second availability zone</Td></tr>
         </Table>

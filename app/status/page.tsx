@@ -48,7 +48,7 @@ export default function StatusPage() {
       title="System Status"
       meta={
         <>
-          <Meta label="Last Updated" value="16 August 2026" />
+          <Meta label="Last Updated" value="29 November 2026" />
           <Meta label="Scope" value="app.parry-io.com and the Parry API" />
         </>
       }
@@ -73,7 +73,7 @@ export default function StatusPage() {
           <tr>
             <TdKey>Committed availability</TdKey>
             <Td>
-              99.5% monthly — see the{" "}
+              99.5% monthly; see the{" "}
               <a className="text-[var(--landing-accent-bright)] hover:underline" href="/sla">
                 Service Level Agreement
               </a>
@@ -135,8 +135,8 @@ export default function StatusPage() {
       <Section n="3" title="How you will hear about an incident">
         <P>
           <strong>Email is the committed channel.</strong> If an incident affects availability, we
-          notify each customer&rsquo;s designated administrative contact by email — within 30
-          minutes of confirmation for Severity 1 and 2 — and keep updating on the cadence in the
+          notify each customer&rsquo;s designated administrative contact by email within 30
+          minutes of confirmation for Severity 1 and 2, and keep updating on the cadence in the
           SLA until it is resolved.
         </P>
         <P>
@@ -165,9 +165,9 @@ export default function StatusPage() {
           continuously available, and 35 days of automated backups are retained.
         </P>
         <P>
-          Recovery is tested, not assumed. The most recent restore drill —{" "}
-          <strong>16 August 2026</strong> — recovered the primary datastore to an arbitrary
-          point in time in <strong>9.6 minutes against a 60-minute objective</strong>. The wider
+          Recovery is tested, not assumed. The most recent restore drill, on{" "}
+          <strong>22 October 2026</strong>, recovered the core platform database to an arbitrary
+          point in time in <strong>15 minutes against a 2-hour objective</strong>. The wider
           control environment is described in{" "}
           <a className="text-[var(--landing-accent-bright)] hover:underline" href="/trust">
             Trust &amp; Security
