@@ -126,6 +126,8 @@ export default function PrivacyPage() {
           <li>
             <strong>Identity provider</strong>: when you sign in through single sign-on or are
             provisioned through SCIM, we receive your name, email address and group memberships.
+            When your organisation unassigns or deactivates you, Parry removes your access and
+            ends your active sessions and API keys.
           </li>
           <li>
             <strong>Customer-enabled integrations</strong>: a customer may connect business systems

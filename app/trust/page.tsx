@@ -160,8 +160,15 @@ export default function TrustPage() {
           <li>
             Users sign in through their organisation&rsquo;s single sign-on (SAML or OIDC, for
             example Okta, Microsoft Entra ID or Google), so authentication and multi-factor
-            authentication follow the customer&rsquo;s own policy. SCIM directory sync provisions
-            and removes users. Password sign-in is disabled.
+            authentication follow the customer&rsquo;s own policy. Single sign-on can be set as the
+            required sign-in method for the customer&rsquo;s verified domain, and only users the
+            customer assigns to Parry in its identity provider can sign in. Password sign-in is
+            disabled.
+          </li>
+          <li>
+            SCIM directory sync provisions and removes users: when a user is unassigned or
+            deactivated in the customer&rsquo;s identity provider, Parry removes them and ends their
+            active sessions and API keys.
           </li>
           <li>
             Role-based, least-privilege access is checked on every request, and new users start
@@ -239,7 +246,7 @@ export default function TrustPage() {
           </li>
           <li>
             Recovery objectives: 5 minutes of data (RPO); 1 hour to restore the database and 2
-            hours to restore the core platform (RTO). Restores are
+            hours to restore the core platform (RTO). Secondary services: RPO 1 hour, RTO 4 hours. Restores are
             drilled, most recently in October 2026, completing in 15 minutes. See our{" "}
             <a className={A} href="/sla">
               Service Level Agreement
@@ -285,6 +292,11 @@ export default function TrustPage() {
           <li>
             <strong>Prompt-injection resistance.</strong> Untrusted content, such as documents and
             emails, is kept separate from instructions.
+          </li>
+          <li>
+            <strong>Closed agent tooling.</strong> AI agents call tools only inside Parry&rsquo;s own
+            backend. No MCP servers or third-party plugins act on customer data, and agents reach
+            customer systems only through integrations the customer has connected.
           </li>
           <li>
             Parry makes no decisions with legal or similarly significant effects on individuals.
