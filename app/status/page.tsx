@@ -167,7 +167,7 @@ export default function StatusPage() {
         <P>
           Recovery is tested, not assumed. The most recent restore drill, on{" "}
           <strong>22 October 2026</strong>, recovered the core platform database to an arbitrary
-          point in time in <strong>15 minutes against a 2-hour objective</strong>. The wider
+          point in time in <strong>15 minutes against a 1-hour objective</strong>. The wider
           control environment is described in{" "}
           <a className="text-[var(--landing-accent-bright)] hover:underline" href="/trust">
             Trust &amp; Security
