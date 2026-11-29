@@ -48,7 +48,7 @@ export default function StatusPage() {
       title="System Status"
       meta={
         <>
-          <Meta label="Last Updated" value="16 August 2026" />
+          <Meta label="Last Updated" value="29 November 2026" />
           <Meta label="Scope" value="app.parry-io.com and the Parry API" />
         </>
       }
@@ -166,8 +166,8 @@ export default function StatusPage() {
         </P>
         <P>
           Recovery is tested, not assumed. The most recent restore drill, on{" "}
-          <strong>16 August 2026</strong>, recovered the primary datastore to an arbitrary
-          point in time in <strong>9.6 minutes against a 60-minute objective</strong>. The wider
+          <strong>22 October 2026</strong>, recovered the primary datastore to an arbitrary
+          point in time in <strong>15 minutes against a 2-hour objective</strong>. The wider
           control environment is described in{" "}
           <a className="text-[var(--landing-accent-bright)] hover:underline" href="/trust">
             Trust &amp; Security

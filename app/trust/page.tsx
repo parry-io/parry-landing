@@ -42,8 +42,8 @@ export default function TrustPage() {
         <P>The system covered by this page, and by our SOC 2 report, consists of:</P>
         <Ul>
           <li>
-            <strong>The Parry application</strong>: the web application, its API, its background
-            workers and its database.
+            <strong>The Parry application</strong>: the web application at{" "}
+            <strong>app.parry-io.com</strong>, its API, its background workers and its database.
           </li>
           <li>
             <strong>The Parry real-time call assistant</strong>: the browser extension and the
@@ -90,7 +90,7 @@ export default function TrustPage() {
           <tr>
             <TdKey>Operational telemetry</TdKey>
             <Td>Audit logs, error events, performance metrics</Td>
-            <Td>Cloud Logging and an append-only audit log</Td>
+            <Td>Cloud Logging, an append-only audit log, and Sentry (scrubbed of personal data)</Td>
           </tr>
         </Table>
       </Section>
@@ -126,8 +126,7 @@ export default function TrustPage() {
         <H3>Encryption</H3>
         <Ul>
           <li>
-            <strong>In transit:</strong> TLS 1.2 or higher, with modern ciphers only, between
-            customers and the platform, with HSTS.
+            <strong>In transit:</strong> TLS 1.3 between customers and the platform, with HSTS.
             The database accepts encrypted connections only.
           </li>
           <li>
@@ -154,7 +153,8 @@ export default function TrustPage() {
           </li>
           <li>
             Administrative access to production is limited to named personnel, requires
-            multi-factor authentication. Access is removed on the day a person leaves.
+            multi-factor authentication, and is reviewed quarterly. Access is removed on the day a
+            person leaves.
           </li>
         </Ul>
 
@@ -171,12 +171,12 @@ export default function TrustPage() {
         <H3>Software development</H3>
         <Ul>
           <li>
-            Every change reaches production through a pull request with required checks and
-            cryptographically signed commits.
+            Every change reaches production through a pull request linked to a change ticket, with
+            a required review and cryptographically signed commits.
           </li>
           <li>
-            Automated tests, static analysis, dependency scanning and secret scanning are required
-            checks, and a failure blocks the merge.
+            Automated tests, static analysis, dependency scanning, container image scanning and
+            secret scanning are required checks, and a failure blocks the merge.
           </li>
           <li>
             Vulnerabilities are remediated within defined targets by severity: Critical 24 hours,
@@ -191,9 +191,11 @@ export default function TrustPage() {
             Security-relevant actions are written to an append-only audit log that the database
             itself prevents from being changed or deleted.
           </li>
+          <li>Error monitoring, with personal data removed before events are sent.</li>
           <li>
-            Automated daily backups with point-in-time recovery, held in the EU. Recovery
-            objectives are published in our{" "}
+            The primary database runs with a synchronous standby in a second availability zone,
+            point-in-time recovery, and 35 days of automated daily backups. Recovery objectives are
+            published in our{" "}
             <a className={A} href="/sla">
               Service Level Agreement
             </a>
@@ -206,6 +208,10 @@ export default function TrustPage() {
           <li>
             By default, every outbound action, such as an email to a supplier, waits for approval
             by a customer user.
+          </li>
+          <li>
+            Customer administrators may allow specific action types to run automatically, within
+            value limits they set, with a kill switch. Every automatic action is logged.
           </li>
         </Ul>
       </Section>
@@ -231,10 +237,10 @@ export default function TrustPage() {
       <Section n="7" title="Compliance">
         <Ul>
           <li>
-            <strong>SOC 2</strong>: Parry&rsquo;s controls are examined by Kost Forer Gabbay &amp;
-            Kasierer, a member firm of Ernst &amp; Young Global Limited, against the Security and
-            Confidentiality trust services criteria. The report is available to customers and
-            prospects under NDA.
+            <strong>SOC 2 Type II</strong>: examined by Kost Forer Gabbay &amp; Kasierer, a member
+            firm of Ernst &amp; Young Global Limited, covering the Security and Confidentiality
+            trust services criteria. The report is available to customers and prospects under
+            NDA.
           </li>
           <li>
             <strong>GDPR</strong>: Parry acts as a data processor under Article 28 for customer
@@ -252,8 +258,8 @@ export default function TrustPage() {
         <P>
           Customer data is retained for the life of the customer agreement and deleted within 30
           days of its end, or earlier on the customer&rsquo;s documented request. Deletion covers
-          derived data, not only the original documents. Backups expire on a defined schedule
-          and are then irreversibly deleted.
+          derived data, not only the original documents. Backups expire within 35 days. Audit
+          logs are retained for seven years.
         </P>
       </Section>
 

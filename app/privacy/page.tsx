@@ -209,7 +209,7 @@ export default function PrivacyPage() {
           </tr>
           <tr>
             <TdKey>Audit logs</TdKey>
-            <Td>At least 12 months, to meet security and legal obligations.</Td>
+            <Td>Seven years, to meet security and legal obligations.</Td>
           </tr>
           <tr>
             <TdKey>Support communications</TdKey>
@@ -217,7 +217,7 @@ export default function PrivacyPage() {
           </tr>
           <tr>
             <TdKey>Backups</TdKey>
-            <Td>A defined retention window, after which they are irreversibly deleted.</Td>
+            <Td>35 days, after which they are irreversibly deleted.</Td>
           </tr>
         </Table>
         <P>
@@ -292,7 +292,9 @@ export default function PrivacyPage() {
         <H3>9.3 Human oversight</H3>
         <P>
           By default, every outbound action, such as an email to a supplier, waits for approval by
-          a customer user. Parry makes no decisions with legal or similarly significant effects on
+          a customer user. Customer administrators may allow specific action types to run
+          automatically, within limits they set and with a kill switch, and every automatic action
+          is logged. Parry makes no decisions with legal or similarly significant effects on
           individuals.
         </P>
         <H3>9.4 Chrome Web Store: Limited Use</H3>
@@ -336,15 +338,16 @@ export default function PrivacyPage() {
           data against unauthorised access, alteration, disclosure or destruction, including:
         </P>
         <Ul>
-          <li><strong>Encryption in transit</strong> with TLS 1.2 or higher, and encryption at rest with AES-256 on all storage, databases and backups.</li>
+          <li><strong>Encryption in transit</strong> with TLS 1.3, and encryption at rest with AES-256 on all storage, databases and backups.</li>
           <li><strong>Application-layer encryption</strong> of integration credentials before they are stored.</li>
           <li><strong>Tenant isolation</strong> enforced by the database with row-level security, in addition to application checks.</li>
           <li><strong>Single sign-on</strong> through the customer&rsquo;s own identity provider, and <strong>multi-factor authentication</strong> for all administrative access to production.</li>
-          <li><strong>Least-privilege access</strong>, removed on the day a person leaves.</li>
+          <li><strong>Least-privilege access</strong>, reviewed quarterly, and removed on the day a person leaves.</li>
           <li><strong>An append-only audit log</strong> of security-relevant actions, protected against change or deletion.</li>
           <li>
-            <strong>A secure development lifecycle</strong>: pull requests with required checks,
-            signed commits, and required static analysis, dependency and secret scanning.
+            <strong>A secure development lifecycle</strong>: ticket-linked pull requests with a
+            required review, signed commits, and required static analysis, dependency, container
+            image and secret scanning.
           </li>
           <li>
             <strong>Vulnerability remediation targets</strong> by severity: Critical 24 hours, High
@@ -353,9 +356,9 @@ export default function PrivacyPage() {
           </li>
         </Ul>
         <P>
-          Parry&rsquo;s controls are examined under <strong>SOC 2</strong> against the Security and
-          Confidentiality criteria by Kost Forer Gabbay &amp; Kasierer, a member firm of Ernst
-          &amp; Young Global Limited. The report is available to customers and prospects under NDA.
+          Parry holds a <strong>SOC 2 Type II</strong> report covering the Security and
+          Confidentiality criteria, issued by Kost Forer Gabbay &amp; Kasierer, a member firm of
+          Ernst &amp; Young Global Limited. It is available to customers and prospects under NDA.
           More detail is on our{" "}
           <a className={A} href="/trust">
             Trust &amp; Security
