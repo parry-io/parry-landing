@@ -131,9 +131,10 @@ export default function PrivacyPage() {
             <strong>Customer-enabled integrations</strong>: a customer may connect business systems
             such as its ERP, accounts payable, procurement, identity or email platform, or send data
             from them as files or webhooks. Parry accesses only the data needed for the enabled
-            feature, with the narrowest scope the system offers: for example, a procurement mailbox
-            connection is limited to that mailbox, and personal mailboxes are not accessed through
-            it. Credentials are encrypted, and the customer can disconnect an integration at
+            feature, with the narrowest scope the system offers: a procurement mailbox connection
+            is limited to that one dedicated mailbox, and personal mailboxes are never accessed;
+            identity providers such as Okta connect through SSO and SCIM; and business systems such
+            as Workday or Monday.com are connected read-only. Credentials are encrypted, and the customer can disconnect an integration at
             any time. These systems are the customer&rsquo;s own vendors and are
             not Parry sub-processors.
           </li>
@@ -355,7 +356,7 @@ export default function PrivacyPage() {
           data against unauthorised access, alteration, disclosure or destruction, including:
         </P>
         <Ul>
-          <li><strong>Encryption in transit</strong> with TLS 1.3, and encryption at rest with AES-256 on all storage, databases and backups, with customer contract files encrypted under Parry&rsquo;s own Cloud KMS key.</li>
+          <li><strong>Encryption in transit</strong> with TLS 1.3, and encryption at rest with AES-256 on all storage, databases and backups, with customer contract files encrypted under Parry&rsquo;s own Cloud KMS key, or under a customer-controlled key (BYOK).</li>
           <li><strong>Application-layer encryption</strong> of OAuth tokens, integration credentials, chat, transcripts, negotiation drafts and supplier mail before they are stored.</li>
           <li><strong>Tenant isolation</strong> enforced by the application on every request, with row-level security in the database as a backstop.</li>
           <li><strong>Single sign-on</strong> through the customer&rsquo;s own identity provider, and <strong>multi-factor authentication</strong> for all Parry administrative access, including production, GitHub and Google Workspace.</li>

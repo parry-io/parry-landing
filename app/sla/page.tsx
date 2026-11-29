@@ -150,7 +150,7 @@ export default function SlaPage() {
         </P>
         <Table head={["Objective", "Target"]}>
           <tr><TdKey>Recovery Point Objective (RPO)</TdKey><Td>5 minutes, with continuous point-in-time recovery</Td></tr>
-          <tr><TdKey>Recovery Time Objective (RTO)</TdKey><Td>2 hours to restore the core platform</Td></tr>
+          <tr><TdKey>Recovery Time Objective (RTO)</TdKey><Td>1 hour to restore the database; 2 hours to restore the core platform</Td></tr>
           <tr><TdKey>Backup retention</TdKey><Td>35 days of automated daily backups</Td></tr>
           <tr><TdKey>Redundancy</TdKey><Td>Synchronous standby in a second availability zone</Td></tr>
         </Table>

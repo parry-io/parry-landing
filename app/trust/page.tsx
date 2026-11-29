@@ -144,7 +144,8 @@ export default function TrustPage() {
           </li>
           <li>
             <strong>At rest:</strong> AES-256 for databases, file storage and backups. Customer
-            contract files are encrypted with Parry&rsquo;s own Cloud KMS key.
+            contract files are encrypted with Parry&rsquo;s own Cloud KMS key, and customers may
+            bring their own key (BYOK), held in a Cloud KMS key they control.
           </li>
           <li>
             <strong>Application layer:</strong> OAuth tokens, integration credentials, chat,
@@ -237,8 +238,8 @@ export default function TrustPage() {
             retained for 35 days in the EU multi-region, and seven days of point-in-time recovery.
           </li>
           <li>
-            Recovery objectives for the core platform: 5 minutes of data (RPO) and 2 hours to
-            restore (RTO). Restores are
+            Recovery objectives: 5 minutes of data (RPO); 1 hour to restore the database and 2
+            hours to restore the core platform (RTO). Restores are
             drilled, most recently in October 2026, completing in 15 minutes. See our{" "}
             <a className={A} href="/sla">
               Service Level Agreement
@@ -305,7 +306,11 @@ export default function TrustPage() {
         <P>
           Customers are notified in advance of changes, as set out in their data processing
           agreement. Systems a customer chooses to connect to Parry, such as its ERP or email
-          platform, are the customer&rsquo;s own vendors and are not Parry sub-processors.
+          platform, are the customer&rsquo;s own vendors and are not Parry sub-processors. Each
+          connection uses the narrowest scope available: one dedicated procurement mailbox, never
+          personal mailboxes; SSO and SCIM for the identity provider; read-only access to business
+          systems. Credentials are encrypted, and the customer can disconnect any integration at
+          any time.
         </P>
         <H3>Changes to this list</H3>
         <SubprocessorChanges />
