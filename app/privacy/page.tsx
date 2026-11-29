@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { DocPage, Meta, Section, H3, P, Ul, Table, Td, TdKey, SubprocessorTable } from "@/components/DocPage";
+import { DocPage, Meta, Section, H3, P, Ul, Table, Td, TdKey, SubprocessorTable, SubprocessorChanges } from "@/components/DocPage";
 import { LEGAL_LAST_UPDATED } from "@/components/subprocessors";
 
 export const metadata: Metadata = {
@@ -75,7 +75,7 @@ export default function PrivacyPage() {
           <li>
             <strong>Authentication</strong>: sign-in is handled by our identity provider (WorkOS)
             through your organisation&rsquo;s single sign-on (SAML or OIDC, for example Okta,
-            Microsoft Entra ID or Google). Password sign-in is disabled in the hosted service.
+            Microsoft Entra ID or Google). Password sign-in is disabled.
           </li>
           <li>
             <strong>Communications</strong>: messages you send us through support, sales or contact
@@ -131,8 +131,10 @@ export default function PrivacyPage() {
             <strong>Customer-enabled integrations</strong>: a customer may connect business systems
             such as its ERP, accounts payable, procurement, identity or email platform, or send data
             from them as files or webhooks. Parry accesses only the data needed for the enabled
-            feature, with the narrowest scope the system offers, and the customer can disconnect
-            an integration at any time. These systems are the customer&rsquo;s own vendors and are
+            feature, with the narrowest scope the system offers: for example, a procurement mailbox
+            connection is limited to that mailbox, and personal mailboxes are not accessed through
+            it. Credentials are encrypted, and the customer can disconnect an integration at
+            any time. These systems are the customer&rsquo;s own vendors and are
             not Parry sub-processors.
           </li>
         </Ul>
@@ -200,20 +202,25 @@ export default function PrivacyPage() {
             <TdKey>Customer data (documents, transcripts, analyses)</TdKey>
             <Td>
               For the term of the customer agreement, then deleted within 30 days of its end, or
-              earlier on the customer&rsquo;s documented request.
+              earlier on the customer&rsquo;s instruction, with written confirmation on request.
+              Customers can delete individual documents at any time.
             </Td>
           </tr>
           <tr>
             <TdKey>Account data (name, email, role)</TdKey>
-            <Td>While the account is active, and deleted within 90 days of deactivation.</Td>
+            <Td>While the account is active, then deleted within 90 days of deactivation, or within 30 days after the customer agreement ends, whichever is earlier.</Td>
           </tr>
           <tr>
             <TdKey>Audit logs</TdKey>
-            <Td>Seven years, to meet security and legal obligations.</Td>
+            <Td>Seven years. The audit log holds no contract content.</Td>
           </tr>
           <tr>
             <TdKey>Support communications</TdKey>
             <Td>24 months after the request is closed.</Td>
+          </tr>
+          <tr>
+            <TdKey>Superseded file versions</TdKey>
+            <Td>90 days.</Td>
           </tr>
           <tr>
             <TdKey>Backups</TdKey>
@@ -239,9 +246,10 @@ export default function PrivacyPage() {
         </P>
         <SubprocessorTable />
         <P>
-          We notify customers of changes to this list as set out in the customer&rsquo;s data
-          processing agreement, and update this page.
+          We notify customers in advance of changes to this list, as set out in the customer&rsquo;s
+          data processing agreement, and record every change below.
         </P>
+        <SubprocessorChanges />
         <H3>7.1 Other recipients</H3>
         <Ul>
           <li>
@@ -265,11 +273,12 @@ export default function PrivacyPage() {
 
       <Section n="8" title="International Data Transfers">
         <P>
-          Customer data is stored and processed in the European Union (Google Cloud, Frankfurt).
+          Customer data is stored and processed in the European Union (Google Cloud, Frankfurt,
+          with backups in the EU multi-region).
           Parry&rsquo;s personnel are in Israel, which benefits from a European Commission adequacy
           decision. Where personal data is transferred to a country without an adequacy decision,
-          such as user names and email addresses held by our identity provider in the United
-          States, we rely on the European Commission&rsquo;s Standard Contractual Clauses together
+          which is limited to user names and email addresses held by our identity provider in the
+          United States, we rely on the European Commission&rsquo;s Standard Contractual Clauses together
           with encryption and access controls. Details of the mechanism for each sub-processor are
           available on request.
         </P>
@@ -280,21 +289,29 @@ export default function PrivacyPage() {
         <P>
           Customer data is <strong>never</strong> used to train or fine-tune any AI model, Parry&rsquo;s
           or any provider&rsquo;s, and is never shared across customers. This is enforced
-          contractually: Google does not use data sent to Vertex AI to train its models, and Parry
-          is opted out of Deepgram&rsquo;s model-improvement program.
+          contractually and by configuration: Google does not use data sent to Vertex AI to train its models, model
+          providers process it with zero data retention, and Parry is opted out of Deepgram&rsquo;s
+          model-improvement program.
+        </P>
+        <P>
+          Parry adapts to each customer using that customer&rsquo;s own preferences, corrections and
+          history, kept in its isolated tenant. This is not model training, and the customer can
+          delete it at any time.
         </P>
         <H3>9.2 Where AI processing runs</H3>
         <P>
           Parry uses Google Gemini models and Anthropic Claude models, both served by Google Cloud
-          Vertex AI on its EU endpoint. No other AI provider receives customer data, and no
-          configuration routes AI processing outside the EU.
+          Vertex AI on its EU endpoint. Call audio for the real-time assistant goes only to
+          Deepgram&rsquo;s EU endpoint (Section 16). No other AI provider receives customer data,
+          and no configuration routes AI processing outside the EU.
         </P>
         <H3>9.3 Human oversight</H3>
         <P>
-          By default, every outbound action, such as an email to a supplier, waits for approval by
-          a customer user. Customer administrators may allow specific action types to run
-          automatically, within limits they set and with a kill switch, and every automatic action
-          is logged. Parry makes no decisions with legal or similarly significant effects on
+          Every outbound action, such as an email to a supplier, waits for approval by a customer
+          user unless the customer raises its automation level. Automation can be
+          restricted per action type, is bounded by value limits the customer sets, and a kill
+          switch stops it globally, per customer, per workflow or per supplier. Every automated
+          action is written to an action log. Parry makes no decisions with legal or similarly significant effects on
           individuals.
         </P>
         <H3>9.4 Chrome Web Store: Limited Use</H3>
@@ -338,16 +355,16 @@ export default function PrivacyPage() {
           data against unauthorised access, alteration, disclosure or destruction, including:
         </P>
         <Ul>
-          <li><strong>Encryption in transit</strong> with TLS 1.3, and encryption at rest with AES-256 on all storage, databases and backups.</li>
-          <li><strong>Application-layer encryption</strong> of integration credentials before they are stored.</li>
-          <li><strong>Tenant isolation</strong> enforced by the database with row-level security, in addition to application checks.</li>
-          <li><strong>Single sign-on</strong> through the customer&rsquo;s own identity provider, and <strong>multi-factor authentication</strong> for all administrative access to production.</li>
-          <li><strong>Least-privilege access</strong>, reviewed quarterly, and removed on the day a person leaves.</li>
-          <li><strong>An append-only audit log</strong> of security-relevant actions, protected against change or deletion.</li>
+          <li><strong>Encryption in transit</strong> with TLS 1.3, and encryption at rest with AES-256 on all storage, databases and backups, with customer contract files encrypted under Parry&rsquo;s own Cloud KMS key.</li>
+          <li><strong>Application-layer encryption</strong> of OAuth tokens, integration credentials, chat, transcripts, negotiation drafts and supplier mail before they are stored.</li>
+          <li><strong>Tenant isolation</strong> enforced by the application on every request, with row-level security in the database as a backstop.</li>
+          <li><strong>Single sign-on</strong> through the customer&rsquo;s own identity provider, and <strong>multi-factor authentication</strong> for all Parry administrative access, including production, GitHub and Google Workspace.</li>
+          <li><strong>Role-based, least-privilege access</strong>: new users start read-only, access is reviewed quarterly, and it is removed on the day a person leaves and in any case within 24 hours.</li>
+          <li><strong>An append-only audit log</strong> of security-relevant actions, hashed per record and archived daily under a locked seven-year retention policy, with live alerting on tampering and permission changes.</li>
           <li>
             <strong>A secure development lifecycle</strong>: ticket-linked pull requests with a
-            required review, signed commits, and required static analysis, dependency, container
-            image and secret scanning.
+            required automated code review, signed commits, and required static analysis,
+            dependency, container image and secret scanning.
           </li>
           <li>
             <strong>Vulnerability remediation targets</strong> by severity: Critical 24 hours, High
@@ -480,9 +497,8 @@ export default function PrivacyPage() {
           <li><strong>Context the user provides</strong> to the session.</li>
         </Ul>
         <P>
-          The extension does not read browser content outside the active meeting. Its permissions
-          are declared in its manifest and reviewed by Google at every Chrome Web Store
-          submission.
+          The extension does not read browser content outside the active meeting, and its
+          permissions are declared in its manifest.
         </P>
         <H3>16.2 Transcripts and advice</H3>
         <Ul>

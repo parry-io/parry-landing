@@ -1,6 +1,18 @@
 import React from "react";
 import type { Metadata } from "next";
-import { DocPage, Meta, Section, H3, P, Ul, Table, Td, TdKey, SubprocessorTable } from "@/components/DocPage";
+import {
+  DocPage,
+  Meta,
+  Section,
+  H3,
+  P,
+  Ul,
+  Table,
+  Td,
+  TdKey,
+  SubprocessorTable,
+  SubprocessorChanges,
+} from "@/components/DocPage";
 import { LEGAL_LAST_UPDATED } from "@/components/subprocessors";
 
 export const metadata: Metadata = {
@@ -13,6 +25,10 @@ export const metadata: Metadata = {
 
 const A = "text-[var(--landing-accent-bright)] hover:underline";
 
+/*
+ * Section 5 mirrors the Security Measures Schedule (TOMs v1.1) given to customers, category by
+ * category. A change to a control changes both documents.
+ */
 export default function TrustPage() {
   return (
     <DocPage
@@ -51,7 +67,8 @@ export default function TrustPage() {
           </li>
           <li>
             <strong>The supporting infrastructure</strong>: the Google Cloud environment that hosts
-            them, defined and changed only through infrastructure-as-code.
+            them, defined and changed only through infrastructure-as-code. Production and
+            development run in separate Google Cloud projects.
           </li>
         </Ul>
         <P>
@@ -69,7 +86,7 @@ export default function TrustPage() {
           </tr>
           <tr>
             <TdKey>Derived commercial data</TdKey>
-            <Td>Extracted terms, pricing, supplier entities, findings</Td>
+            <Td>Extracted terms, pricing, supplier entities, findings, drafts</Td>
             <Td>PostgreSQL, EU</Td>
           </tr>
           <tr>
@@ -85,40 +102,36 @@ export default function TrustPage() {
           <tr>
             <TdKey>Integration credentials</TdKey>
             <Td>Keys and tokens for systems a customer connects</Td>
-            <Td>Encrypted by the application before they reach the database</Td>
+            <Td>PostgreSQL, EU, encrypted by the application</Td>
           </tr>
           <tr>
             <TdKey>Operational telemetry</TdKey>
             <Td>Audit logs, error events, performance metrics</Td>
-            <Td>Cloud Logging, an append-only audit log, and Sentry (scrubbed of personal data)</Td>
+            <Td>Cloud Logging, the audit log archive and Sentry, all in the EU</Td>
           </tr>
         </Table>
       </Section>
 
       <Section n="4" title="Where data lives">
         <P>
-          <strong>All customer data is stored and processed in the European Union.</strong> The
-          application, its database, its workers, its object storage and its backups run in Google
-          Cloud&rsquo;s <strong>europe-west3 (Frankfurt)</strong> region.
+          <strong>All customer content is stored and processed in the European Union.</strong> The
+          application, its database, its workers and its object storage run in Google
+          Cloud&rsquo;s <strong>europe-west3 (Frankfurt)</strong> region, and backups are stored in
+          Google Cloud&rsquo;s EU multi-region. Parry&rsquo;s personnel are in Israel, which benefits
+          from a European Commission adequacy decision. The only sub-processor outside the EU is our
+          identity provider, which receives user names and email addresses only.
         </P>
         <H3>Where AI processing runs</H3>
         <P>
           Parry uses Google Gemini models and Anthropic Claude models, both served by{" "}
           <strong>Google Cloud Vertex AI on its EU endpoint</strong>. Text embeddings are computed
-          by Vertex AI in europe-west4 (Netherlands). Live call audio is transcribed on Deepgram&rsquo;s
-          EU endpoint. No other AI provider receives customer data.
+          by Vertex AI in the Netherlands. Live call audio is transcribed only on Deepgram&rsquo;s EU
+          endpoint. No other AI provider receives customer data.
         </P>
         <P>
-          There is one processing mode, and it is EU-only. Every model call is made to a fixed EU
-          endpoint in code. There is no configuration, fallback or failover that routes customer
-          data to a region or provider outside the EU.
-        </P>
-        <H3>No training on customer data</H3>
-        <P>
-          Customer data is <strong>never used to train or fine-tune any AI model</strong>, ours or
-          any provider&rsquo;s, and is never shared across customers. Google does not use data sent
-          to Vertex AI to train its models, and Parry is opted out of Deepgram&rsquo;s
-          model-improvement program.
+          Processing is EU-only and fails closed: every model call is made to a fixed EU endpoint,
+          and there is no configuration, fallback or failover that routes customer data to a
+          region or provider outside the EU.
         </P>
       </Section>
 
@@ -126,76 +139,107 @@ export default function TrustPage() {
         <H3>Encryption</H3>
         <Ul>
           <li>
-            <strong>In transit:</strong> TLS 1.3 between customers and the platform, with HSTS.
-            The database accepts encrypted connections only.
+            <strong>In transit:</strong> TLS 1.3, with HSTS preload. The database accepts
+            encrypted connections only.
           </li>
           <li>
-            <strong>At rest:</strong> AES-256 on all storage, database volumes and backups.
+            <strong>At rest:</strong> AES-256 for databases, file storage and backups. Customer
+            contract files are encrypted with Parry&rsquo;s own Cloud KMS key.
           </li>
           <li>
-            <strong>Application layer:</strong> integration credentials and other sensitive fields
-            are encrypted by the application before they are written, so they are unreadable even
-            with database access.
+            <strong>Application layer:</strong> OAuth tokens, integration credentials, chat,
+            transcripts, negotiation drafts and supplier mail are encrypted by the application
+            before they are written, and the database rejects unencrypted content, so it is
+            unreadable even with database access. Keys are rotated under a documented procedure.
           </li>
         </Ul>
 
-        <H3>Identity, access and tenant isolation</H3>
+        <H3>Access control and tenant isolation</H3>
         <Ul>
           <li>
-            Sign-in is delegated to a dedicated identity provider (WorkOS) using the
-            customer&rsquo;s own single sign-on, SAML or OIDC. Password sign-in is disabled in the
-            hosted service.
+            Users sign in through their organisation&rsquo;s single sign-on (SAML or OIDC, for
+            example Okta, Microsoft Entra ID or Google), so authentication and multi-factor
+            authentication follow the customer&rsquo;s own policy. SCIM directory sync provisions
+            and removes users. Password sign-in is disabled.
           </li>
           <li>
-            Every request is authorised against the caller&rsquo;s organisation, and the database
-            enforces row-level security independently of the application: a query without a
-            tenant context returns nothing.
+            Role-based, least-privilege access is checked on every request, and new users start
+            read-only.
           </li>
           <li>
-            Administrative access to production is limited to named personnel, requires
-            multi-factor authentication, and is reviewed quarterly. Access is removed on the day a
-            person leaves.
+            Tenant isolation is enforced by the application on every request, with row-level
+            security in the database as a backstop on tenant-scoped data.
+          </li>
+          <li>
+            Multi-factor authentication is required for all Parry administrative access, including
+            production, GitHub and Google Workspace. Access is limited to named personnel, reviewed
+            quarterly, and removed on the day a person leaves, and in any case within 24 hours.
           </li>
         </Ul>
 
-        <H3>Network</H3>
+        <H3>Network and application security</H3>
         <Ul>
-          <li>A web application firewall with the OWASP core rule set in front of the platform.</li>
-          <li>Per-IP rate limiting on the API, and automated blocking of known scanning tools.</li>
           <li>
-            The application backend is not reachable from the public internet directly, and the
-            database has no public IP address.
+            A web application firewall with the OWASP rule set (SQL injection, cross-site scripting,
+            file inclusion, remote code execution, protocol attacks) and rate-based banning in front
+            of the application and API.
+          </li>
+          <li>
+            Application services accept traffic only through the load balancer. The database is on
+            a private network with no public IP address.
+          </li>
+          <li>
+            A strict Content Security Policy (nonces and strict-dynamic) that also forbids framing
+            of the application.
           </li>
         </Ul>
 
-        <H3>Software development</H3>
+        <H3>Software development and vulnerability management</H3>
         <Ul>
           <li>
             Every change reaches production through a pull request linked to a change ticket, with
-            a required review and cryptographically signed commits.
+            a required automated code review and cryptographically signed commits.
           </li>
           <li>
-            Automated tests, static analysis, dependency scanning, container image scanning and
-            secret scanning are required checks, and a failure blocks the merge.
+            Required checks on every change: static analysis (CodeQL), secret scanning, dependency
+            scanning and container image scanning, with a software bill of materials. A failure
+            blocks the merge.
           </li>
           <li>
-            Vulnerabilities are remediated within defined targets by severity: Critical 24 hours,
-            High 7 days, Medium 30 days, Low 90 days.
+            Vulnerabilities are remediated within targets by severity: Critical 24 hours, High 7
+            days, Medium 30 days, Low 90 days.
           </li>
-          <li>Deployment to production is a separate, deliberately authorised action.</li>
+          <li>
+            An independent penetration test of production at least annually, most recently in
+            August 2026, with a retest in September 2026.
+          </li>
         </Ul>
 
-        <H3>Logging, monitoring and resilience</H3>
+        <H3>Logging and monitoring</H3>
         <Ul>
           <li>
-            Security-relevant actions are written to an append-only audit log that the database
-            itself prevents from being changed or deleted.
+            Security-relevant actions are written to an append-only audit log, with a content hash
+            on every record, archived daily to an EU storage bucket under a locked seven-year
+            retention policy under its own encryption key. Google Cloud Audit Logs record
+            infrastructure access.
           </li>
-          <li>Error monitoring, with personal data removed before events are sent.</li>
           <li>
-            The primary database runs with a synchronous standby in a second availability zone,
-            point-in-time recovery, and 35 days of automated daily backups. Recovery objectives are
-            published in our{" "}
+            Live alerting on tamper detection, permission changes, bursts of failed sign-ins or
+            denied requests, and service availability.
+          </li>
+          <li>Error monitoring in the EU, with document content and personal data removed.</li>
+        </Ul>
+
+        <H3>Resilience</H3>
+        <Ul>
+          <li>
+            A high-availability database with a synchronous standby in a second zone, daily backups
+            retained for 35 days in the EU multi-region, and seven days of point-in-time recovery.
+          </li>
+          <li>
+            Recovery objectives for the core platform: 5 minutes of data (RPO) and 2 hours to
+            restore (RTO). Restores are
+            drilled, most recently in October 2026, completing in 15 minutes. See our{" "}
             <a className={A} href="/sla">
               Service Level Agreement
             </a>
@@ -203,24 +247,55 @@ export default function TrustPage() {
           </li>
         </Ul>
 
-        <H3>AI actions</H3>
+        <H3>Personnel</H3>
+        <Ul>
+          <li>Confidentiality and IP-assignment agreements that survive termination.</li>
+          <li>
+            Background and reference checks, to the extent permitted by law, for staff with access
+            to customer data.
+          </li>
+          <li>Security and data-protection training at onboarding and annually.</li>
+        </Ul>
+      </Section>
+
+      <Section n="6" title="AI governance">
         <Ul>
           <li>
-            By default, every outbound action, such as an email to a supplier, waits for approval
-            by a customer user.
+            <strong>No training on customer data.</strong> Customer data is never used to train or
+            fine-tune any AI model, ours or any provider&rsquo;s, and is never shared across
+            customers. Model providers process it with zero data retention.
           </li>
           <li>
-            Customer administrators may allow specific action types to run automatically, within
-            value limits they set, with a kill switch. Every automatic action is logged.
+            <strong>Customer-specific, not shared.</strong> Parry adapts to each customer using that
+            customer&rsquo;s own preferences, corrections and history, kept in its isolated tenant.
+            This is not model training, and the customer can delete it at any time.
+          </li>
+          <li>
+            <strong>Human oversight.</strong> Every outbound action, such as an email to a supplier,
+            waits for approval by a customer user unless the customer raises its automation level.
+            Automation can be restricted per action type, is bounded by value limits the customer
+            sets, and a kill switch stops it globally, per customer, per workflow or per supplier.
+          </li>
+          <li>
+            <strong>Traceability.</strong> Every model call is recorded (model, task, usage), every
+            automated action is written to an action log, and answers are checked against quotes
+            from the source documents.
+          </li>
+          <li>
+            <strong>Prompt-injection resistance.</strong> Untrusted content, such as documents and
+            emails, is kept separate from instructions.
+          </li>
+          <li>
+            Parry makes no decisions with legal or similarly significant effects on individuals.
           </li>
         </Ul>
       </Section>
 
-      <Section n="6" title="Sub-processors">
+      <Section n="7" title="Sub-processors">
         <P>
-          These providers process customer data on our behalf. Each is bound by a data processing
-          agreement, and the list is reviewed at least annually and on every change. This is the
-          same list published in our{" "}
+          These providers process customer data on our behalf. Each is bound by written data
+          processing terms with our security obligations flowed down, is reviewed before first
+          use, and the list is reviewed at least annually. This is the same list published in our{" "}
           <a className={A} href="/privacy">
             Privacy Policy
           </a>
@@ -228,50 +303,56 @@ export default function TrustPage() {
         </P>
         <SubprocessorTable />
         <P>
-          Transfers outside the EEA rely on the European Commission&rsquo;s Standard Contractual
-          Clauses. Systems a customer chooses to connect to Parry, such as its ERP or email
+          Customers are notified in advance of changes, as set out in their data processing
+          agreement. Systems a customer chooses to connect to Parry, such as its ERP or email
           platform, are the customer&rsquo;s own vendors and are not Parry sub-processors.
         </P>
+        <H3>Changes to this list</H3>
+        <SubprocessorChanges />
       </Section>
 
-      <Section n="7" title="Compliance">
+      <Section n="8" title="Compliance">
         <Ul>
           <li>
             <strong>SOC 2 Type II</strong>: examined by Kost Forer Gabbay &amp; Kasierer, a member
-            firm of Ernst &amp; Young Global Limited, covering the Security and Confidentiality
+            firm of Ernst &amp; Young Global Limited, against the Security and Confidentiality
             trust services criteria. The report is available to customers and prospects under
             NDA.
           </li>
           <li>
             <strong>GDPR</strong>: Parry acts as a data processor under Article 28 for customer
             data. We sign a data processing agreement with every customer, maintain records of
-            processing, and support data subject access and erasure requests.
+            processing, and support data subject requests.
           </li>
           <li>
-            <strong>Penetration testing</strong>: the platform is tested by an independent external
-            firm at least annually, with retesting of every finding.
+            <strong>Security program</strong>: a documented information-security policy set,
+            reviewed at least annually, and a maintained risk register.
           </li>
         </Ul>
       </Section>
 
-      <Section n="8" title="Data retention and deletion">
+      <Section n="9" title="Data retention and deletion">
         <P>
-          Customer data is retained for the life of the customer agreement and deleted within 30
-          days of its end, or earlier on the customer&rsquo;s documented request. Deletion covers
-          derived data, not only the original documents. Backups expire within 35 days. Audit
-          logs are retained for seven years.
+          Customer data is kept for the term of the agreement and deleted within 30 days after it
+          ends, or earlier on the customer&rsquo;s instruction, with written confirmation on
+          request. Customers can delete individual documents at any time. Deletion covers derived
+          data, not only the original documents. Database backups expire within 35 days and
+          superseded file versions within 90 days. The security audit log, which holds no contract
+          content, is kept for seven years.
         </P>
       </Section>
 
-      <Section n="9" title="Incident response">
+      <Section n="10" title="Incident response">
         <P>
-          We maintain a documented incident response plan, tested at least annually. We notify
-          affected customers without undue delay, and no later than 72 hours after confirming a
-          security incident that affects their data.
+          We maintain a documented incident response plan with a severity model, exercised by
+          tabletop exercise at least annually, most recently in November 2026. We notify affected customers without undue delay,
+          and no later than 72 hours after confirming an incident that affects their data, with the
+          information they need to meet their own obligations. Every incident is followed by a
+          review with tracked actions.
         </P>
       </Section>
 
-      <Section n="10" title="Reporting a security issue">
+      <Section n="11" title="Reporting a security issue">
         <P>
           If you believe you have found a vulnerability, email{" "}
           <a className={A} href="mailto:security@parry-io.com">

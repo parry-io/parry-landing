@@ -118,7 +118,7 @@ export default function SlaPage() {
           administrative contact <strong>by email</strong>. Email is the committed channel.
         </P>
         <Ul>
-          <li>Severity 1 and 2 incidents are notified within 30 minutes of confirmation.</li>
+          <li>Severity 1 incidents are notified within 30 minutes of confirmation, and Severity 2 incidents within one business day.</li>
           <li>Updates follow the cadence in section 3 until the incident is resolved.</li>
           <li>
             A root cause analysis is provided for every Severity 1 incident within five business
@@ -150,7 +150,7 @@ export default function SlaPage() {
         </P>
         <Table head={["Objective", "Target"]}>
           <tr><TdKey>Recovery Point Objective (RPO)</TdKey><Td>5 minutes, with continuous point-in-time recovery</Td></tr>
-          <tr><TdKey>Recovery Time Objective (RTO)</TdKey><Td>2 hours for a full restore of the primary datastore</Td></tr>
+          <tr><TdKey>Recovery Time Objective (RTO)</TdKey><Td>2 hours to restore the core platform</Td></tr>
           <tr><TdKey>Backup retention</TdKey><Td>35 days of automated daily backups</Td></tr>
           <tr><TdKey>Redundancy</TdKey><Td>Synchronous standby in a second availability zone</Td></tr>
         </Table>
