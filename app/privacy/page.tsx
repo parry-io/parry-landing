@@ -443,10 +443,16 @@ export default function PrivacyPage() {
             <Td>Protects the single sign-on exchange</Td>
             <Td>10 minutes</Td>
           </tr>
+          <tr>
+            <TdKey>parry_viewer_token</TdKey>
+            <Td>Lets you view a document you opened; limited to that document (secure, HTTP-only)</Td>
+            <Td>5 minutes</Td>
+          </tr>
         </Table>
         <P>
-          Interface preferences are kept in your browser&rsquo;s local storage and are not sent to
-          us. The parry-io.com website sets analytics cookies only with your consent.
+          Your current view (for example the selected period and the figures shown) is kept in your
+          browser&rsquo;s local storage so the page keeps its state. It is not used for tracking and
+          is cleared when you sign out or your session ends. The parry-io.com website sets analytics cookies only with your consent.
         </P>
       </Section>
 
