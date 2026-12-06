@@ -1,9 +1,13 @@
-"""Website contact form → one email to Shuki, plus first-party page analytics.
+"""Website contact form → one email to the team, plus first-party page analytics.
 
-POST /api/contact (JSON) from the marketing site (same origin via a Firebase Hosting rewrite).
+POST /api/contact (JSON) from the marketing site (same origin via a Next.js rewrite).
 Sends through the same SMTP account the product uses (EMAIL_USER / EMAIL_PASS), from the
-notifications address, to one fixed recipient. The visitor never chooses who receives it.
+notifications address, to fixed recipients. The visitor never chooses who receives it.
+
+kind "demo" / "mri" → CONTACT_TO. kind "apply" (the /careers form) → CAREERS_TO, subject
+prefixed "[Careers from the website]" so a Gmail filter can label it, with an optional PDF CV.
 """
+import base64
 import json
 import logging
 import os
@@ -19,6 +23,9 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 log = logging.getLogger("contact")
 
 TO = os.environ.get("CONTACT_TO", "shuki@parry-io.com")
+# Comma-separated; set on the Cloud Run service (this repo is public, so the hiring list lives there).
+CAREERS_TO = [a.strip() for a in os.environ.get("CAREERS_TO", TO).split(",") if a.strip()]
+CAREERS_TAG = "[Careers from the website]"
 FROM = os.environ.get("CONTACT_FROM", "notifications@parry-io.com")
 SMTP_SERVER = os.environ.get("SMTP_SERVER", "smtp.gmail.com")
 SMTP_PORT = int(os.environ.get("SMTP_PORT", "587"))
@@ -26,8 +33,12 @@ EMAIL_USER = os.environ.get("EMAIL_USER", "").strip()
 EMAIL_PASS = os.environ.get("EMAIL_PASS", "").strip()
 
 EMAIL_RE = re.compile(r"^[^@\s<>,;\"]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,24}$")
-KINDS = {"demo": "Book a demo", "mri": "Book your spend MRI"}
-LIMITS = {"name": 120, "company": 160, "role": 120, "source": 60, "page": 300, "message": 4000}
+KINDS = {"demo": "Book a demo", "mri": "Book your spend MRI", "apply": "Careers from the website"}
+LIMITS = {"name": 120, "company": 160, "role": 120, "source": 60, "page": 300, "message": 4000,
+          "linkedin": 300, "links": 600}
+MAX_BODY, MAX_APPLY_BODY = 20000, 4_800_000  # an application may carry a base64 PDF
+MAX_CV_BYTES = 3 * 1024 * 1024
+LINKEDIN_RE = re.compile(r"^https://([a-z]{2,3}\.)?(www\.)?linkedin\.com/(in|pub)/[^\s<>\"]{1,200}$", re.I)
 WINDOW, PER_IP, GLOBAL = 3600, 5, 60  # per hour
 EV_PER_IP = 1500  # analytics events per IP per hour
 EV_RE = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
@@ -88,6 +99,42 @@ def log_event(raw: dict, ua: str) -> bool:
     return True
 
 
+def _cv(raw: object) -> tuple[str, bytes] | None:
+    """An optional PDF CV: {"name": str, "data": base64}. Anything else is refused, not dropped."""
+    if not raw:
+        return None
+    if not isinstance(raw, dict) or not isinstance(raw.get("data"), str):
+        raise ValueError("cv")
+    try:
+        data = base64.b64decode(raw["data"], validate=True)
+    except Exception as e:
+        raise ValueError("cv") from e
+    if not data.startswith(b"%PDF-") or len(data) > MAX_CV_BYTES:
+        raise ValueError("cv")
+    stem = re.sub(r"[^A-Za-z0-9._ -]+", "", _line(raw.get("name"), 80)).strip(" .")
+    stem = re.sub(r"\.pdf$", "", stem, flags=re.I) or "CV"
+    return f"{stem}.pdf", data
+
+
+def send_application(d: dict, cv: tuple[str, bytes] | None) -> None:
+    msg = EmailMessage()
+    msg["Subject"] = f"{CAREERS_TAG} {d['role'] or 'Open application'} · {d['name'] or d['email']}"
+    msg["From"] = formataddr(("Parry Careers", FROM))
+    msg["To"] = ", ".join(CAREERS_TO)
+    msg["Reply-To"] = d["email"]
+    rows = [("Position", d["role"]), ("Name", d["name"]), ("Email", d["email"]), ("LinkedIn", d["linkedin"]),
+            ("Links", d["links"]), ("CV", cv[0] if cv else "not attached"), ("Page", d["page"])]
+    msg.set_content("New application from parry-io.com/careers.\n\n"
+                    + "\n".join(f"{k}: {v or '—'}" for k, v in rows)
+                    + f"\n\nIn their words:\n{d['message'] or '—'}\n\nReply to this email to answer them directly.\n")
+    if cv:
+        msg.add_attachment(cv[1], maintype="application", subtype="pdf", filename=cv[0])
+    with smtplib.SMTP(SMTP_SERVER, SMTP_PORT, timeout=30) as s:
+        s.starttls()
+        s.login(EMAIL_USER, EMAIL_PASS)
+        s.send_message(msg)
+
+
 def send(d: dict) -> None:
     kind = d["kind"]
     who = ", ".join(x for x in (d["name"], d["company"]) if x) or d["email"]
@@ -141,13 +188,15 @@ class H(BaseHTTPRequestHandler):
         if self.path.split("?")[0].rstrip("/") not in ("/api/contact", ""):
             return self._json(404, {"ok": False})
         n = int(self.headers.get("Content-Length") or 0)
-        if n <= 0 or n > 20000:
+        if n <= 0 or n > MAX_APPLY_BODY:
             return self._json(413, {"ok": False, "error": "size"})
         try:
             raw = json.loads(self.rfile.read(n))
             assert isinstance(raw, dict)
         except Exception:
             return self._json(400, {"ok": False, "error": "json"})
+        if raw.get("kind") != "apply" and n > MAX_BODY:  # only an application may be large
+            return self._json(413, {"ok": False, "error": "size"})
         if raw.get("website"):  # honeypot: bots fill every field
             return self._json(200, {"ok": True})
         d = {k: _line(raw.get(k), lim) for k, lim in LIMITS.items() if k != "message"}
@@ -156,6 +205,16 @@ class H(BaseHTTPRequestHandler):
         d["kind"] = raw.get("kind") if raw.get("kind") in KINDS else "demo"
         if not EMAIL_RE.match(d["email"]):
             return self._json(400, {"ok": False, "error": "email"})
+        cv = None
+        if d["kind"] == "apply":
+            if not d["name"]:
+                return self._json(400, {"ok": False, "error": "name"})
+            if not LINKEDIN_RE.match(d["linkedin"]):
+                return self._json(400, {"ok": False, "error": "linkedin"})
+            try:
+                cv = _cv(raw.get("cv"))
+            except ValueError:
+                return self._json(400, {"ok": False, "error": "cv"})
         ip = (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[0].strip()
         if not _allow(ip):
             return self._json(429, {"ok": False, "error": "rate"})
@@ -163,7 +222,7 @@ class H(BaseHTTPRequestHandler):
             log.error("SMTP credentials missing")
             return self._json(503, {"ok": False, "error": "config"})
         try:
-            send(d)
+            send_application(d, cv) if d["kind"] == "apply" else send(d)
         except Exception as e:  # never echo SMTP details to the browser
             log.error("send failed: %s", type(e).__name__)
             return self._json(502, {"ok": False, "error": "send"})
