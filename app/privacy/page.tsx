@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const A = "text-[var(--landing-accent-bright)] hover:underline";
-const VERSION = "1.3";
+const VERSION = "1.4";
 
 export default function PrivacyPage() {
   return (
@@ -303,7 +303,8 @@ export default function PrivacyPage() {
         </P>
         <H3>9.2 Where AI processing runs</H3>
         <P>
-          Parry uses Google Gemini models served by Google Cloud Vertex AI on its EU endpoint. Text
+          Parry uses Google Gemini and Anthropic Claude models, both served by Google Cloud on the
+          Vertex AI EU endpoint. Text
           embeddings are computed by Vertex AI in the Netherlands, and document text recognition
           runs on Google Cloud Document AI in the EU. Call audio for the real-time assistant goes only to
           Deepgram&rsquo;s EU endpoint (Section 16). No other AI provider receives customer data,

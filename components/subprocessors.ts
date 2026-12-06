@@ -33,7 +33,7 @@ export const SUBPROCESSORS: ReadonlyArray<Subprocessor> = [
   {
     name: "Google Cloud Vertex AI",
     purpose:
-      "Language-model inference with Google Gemini models, and text embeddings. The only AI provider that receives document content",
+      "Language-model inference with Google Gemini and Anthropic Claude models, both served by Google Cloud on the Vertex AI EU endpoint, and text embeddings. The only AI provider that receives document content",
     location: "EU (Vertex AI EU endpoint; embeddings in the Netherlands)",
     safeguard: "Processing within the EU",
   },
@@ -70,7 +70,7 @@ export const SUBPROCESSOR_CHANGES: ReadonlyArray<SubprocessorChange> = [
   {
     date: "December 6, 2026",
     change:
-      "Google Cloud Vertex AI now serves only Google Gemini models. Anthropic Claude models are no longer used.",
+      "Clarified the Google Cloud Vertex AI entry: Google Gemini and Anthropic Claude models, both served by Google Cloud on the Vertex AI EU endpoint. No direct Anthropic API is used.",
   },
   {
     date: "November 29, 2026",
