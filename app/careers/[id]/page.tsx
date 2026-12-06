@@ -169,7 +169,7 @@ export default async function RolePage({ params }: Params) {
           </article>
 
           <aside id="apply" className="cr-apply" aria-label={`Apply for ${role.title}`}>
-            <ApplyForm roleTitle={role.title} roleId={role.id} question={role.question} />
+            <ApplyForm roleTitle={role.title} question={role.question} />
           </aside>
         </div>
       </main>

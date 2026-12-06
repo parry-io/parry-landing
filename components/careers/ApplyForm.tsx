@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { Check, FileText, Linkedin, Loader2, Upload, X } from "lucide-react";
 
 /**
@@ -9,7 +9,7 @@ import { Check, FileText, Linkedin, Loader2, Upload, X } from "lucide-react";
  * contact service, services/site-contact) as kind "apply", which emails the hiring team.
  */
 
-const MAX_CV = 3 * 1024 * 1024;
+const MAX_CV = 2 * 1024 * 1024;
 const LINKEDIN_RE = /^https:\/\/([a-z]{2,3}\.)?(www\.)?linkedin\.com\/(in|pub)\/[^\s<>"]{1,200}$/i;
 const EMAIL_RE = /^[^@\s<>,;"]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,24}$/;
 
@@ -41,8 +41,7 @@ function readAsBase64(file: File): Promise<string> {
 
 const kb = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
-export default function ApplyForm({ roleTitle, roleId, question }: { roleTitle: string; roleId: string; question: string }) {
-  const draftKey = `parry_apply_${roleId}`;
+export default function ApplyForm({ roleTitle, question }: { roleTitle: string; question: string }) {
   const [f, setF] = useState<Fields>(EMPTY);
   const [cv, setCv] = useState<Cv | null>(null);
   const [cvError, setCvError] = useState("");
@@ -52,30 +51,7 @@ export default function ApplyForm({ roleTitle, roleId, question }: { roleTitle: 
   const [drag, setDrag] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const hpRef = useRef<HTMLInputElement>(null);
-  const loaded = useRef(false);
-
-  // An unsent draft survives a reload (this browser only). The CV is never stored.
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(draftKey);
-      if (saved) {
-        const parsed = JSON.parse(saved) as Partial<Fields>;
-        setF((prev) => ({ ...prev, ...parsed }));
-      }
-    } catch {
-      /* storage unavailable: start empty */
-    }
-    loaded.current = true;
-  }, [draftKey]);
-
-  useEffect(() => {
-    if (!loaded.current || status === "sent") return;
-    try {
-      localStorage.setItem(draftKey, JSON.stringify(f));
-    } catch {
-      /* storage unavailable */
-    }
-  }, [f, draftKey, status]);
+  // Nothing is written to browser storage: /privacy promises local storage holds only view state.
 
   const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setF((prev) => ({ ...prev, [k]: e.target.value }));
@@ -86,7 +62,7 @@ export default function ApplyForm({ roleTitle, roleId, question }: { roleTitle: 
     setCvError("");
     if (!file) return;
     if (file.type !== "application/pdf" && !/\.pdf$/i.test(file.name)) return setCvError("Please upload a PDF.");
-    if (file.size > MAX_CV) return setCvError(`That file is ${kb(file.size)}. The limit is 3 MB.`);
+    if (file.size > MAX_CV) return setCvError(`That file is ${kb(file.size)}. The limit is 2 MB.`);
     try {
       setCv({ name: file.name, size: file.size, data: await readAsBase64(file) });
     } catch {
@@ -140,19 +116,27 @@ export default function ApplyForm({ roleTitle, roleId, question }: { roleTitle: 
       });
     try {
       let r = await post(body);
-      if (!r.ok && cv && (r.status === 413 || r.status === 400)) {
+      if (!r.ok && cv) {
         // The CV could not be taken: send the application without it rather than lose it.
         r = await post({ ...body, cv: undefined });
         if (r.ok) setCvDropped(true);
       }
       if (!r.ok) throw new Error(String(r.status));
       setStatus("sent");
-      try {
-        localStorage.removeItem(draftKey);
-      } catch {
-        /* storage unavailable */
-      }
     } catch {
+      if (cv) {
+        // A network-level refusal of the large body (proxy reset, 502): one retry without the CV.
+        try {
+          const r = await post({ ...body, cv: undefined });
+          if (r.ok) {
+            setCvDropped(true);
+            setStatus("sent");
+            return;
+          }
+        } catch {
+          /* fall through */
+        }
+      }
       setStatus("error");
     }
   }
@@ -166,7 +150,7 @@ export default function ApplyForm({ roleTitle, roleId, question }: { roleTitle: 
         <h2>Application sent</h2>
         <p>
           Thanks, {f.name.split(" ")[0] || "and welcome"}. Your application for <strong>{roleTitle}</strong> is with the
-          founders now, and we will reply to {f.email}.
+          founders now. If it looks like a fit, we will be in touch at {f.email}.
         </p>
         {cvDropped ? <p className="ap-note">Your CV did not go through with it. We will ask for it if we need it.</p> : null}
         <a className="ap-link" href="/careers#roles">
@@ -216,7 +200,7 @@ export default function ApplyForm({ roleTitle, roleId, question }: { roleTitle: 
 
       <div className="ap-field">
         <span>
-          CV <small>optional · PDF, up to 3 MB</small>
+          CV <small>optional · PDF, up to 2 MB</small>
         </span>
         {cv ? (
           <div className="ap-file">

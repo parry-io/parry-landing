@@ -36,8 +36,8 @@ EMAIL_RE = re.compile(r"^[^@\s<>,;\"]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,24}
 KINDS = {"demo": "Book a demo", "mri": "Book your spend MRI", "apply": "Careers from the website"}
 LIMITS = {"name": 120, "company": 160, "role": 120, "source": 60, "page": 300, "message": 4000,
           "linkedin": 300, "links": 600}
-MAX_BODY, MAX_APPLY_BODY = 20000, 4_800_000  # an application may carry a base64 PDF
-MAX_CV_BYTES = 3 * 1024 * 1024
+MAX_BODY, MAX_APPLY_BODY = 20000, 3_200_000  # an application may carry a base64 PDF (2 MB -> ~2.8 MB)
+MAX_CV_BYTES = 2 * 1024 * 1024
 LINKEDIN_RE = re.compile(r"^https://([a-z]{2,3}\.)?(www\.)?linkedin\.com/(in|pub)/[^\s<>\"]{1,200}$", re.I)
 WINDOW, PER_IP, GLOBAL = 3600, 5, 60  # per hour
 EV_PER_IP = 1500  # analytics events per IP per hour
