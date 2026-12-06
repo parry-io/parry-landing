@@ -273,7 +273,7 @@ export default function ApplyForm({ roleTitle, roleId, question }: { roleTitle: 
         <span>
           {question} <small>optional</small>
         </span>
-        <textarea rows={4} value={f.answer} onChange={set("answer")} maxLength={2500} />
+        <textarea rows={3} value={f.answer} onChange={set("answer")} maxLength={2500} />
       </label>
 
       {/* Honeypot: hidden from people, filled by bots. */}
