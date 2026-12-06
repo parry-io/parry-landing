@@ -123,8 +123,8 @@ export default function TrustPage() {
         </P>
         <H3>Where AI processing runs</H3>
         <P>
-          Parry uses Google Gemini models served by{" "}
-          <strong>Google Cloud Vertex AI on its EU endpoint</strong>. Text embeddings are computed
+          Parry uses Google Gemini and Anthropic Claude models, both served by Google Cloud on{" "}
+          <strong>the Vertex AI EU endpoint</strong>. Text embeddings are computed
           by Vertex AI in the Netherlands. Live call audio is transcribed only on Deepgram&rsquo;s EU
           endpoint. No other AI provider receives customer data.
         </P>
