@@ -48,7 +48,7 @@ export default function StatusPage() {
       title="System Status"
       meta={
         <>
-          <Meta label="Last Updated" value="29 November 2026" />
+          <Meta label="Last Updated" value="6 December 2026" />
           <Meta label="Scope" value="app.parry-io.com and the Parry API" />
         </>
       }
@@ -162,7 +162,7 @@ export default function StatusPage() {
         <P>
           Availability is not only monitored; it is designed for. The primary database runs with a
           synchronous standby in a second availability zone, point-in-time recovery is
-          continuously available, and 35 days of automated backups are retained.
+          continuously available, and 30 days of automated backups are retained.
         </P>
         <P>
           Recovery is tested, not assumed. The most recent restore drill, on{" "}

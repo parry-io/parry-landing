@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const A = "text-[var(--landing-accent-bright)] hover:underline";
-const VERSION = "1.2";
+const VERSION = "1.3";
 
 export default function PrivacyPage() {
   return (
@@ -206,7 +206,8 @@ export default function PrivacyPage() {
             <Td>
               For the term of the customer agreement, then deleted within 30 days of its end, or
               earlier on the customer&rsquo;s instruction, with written confirmation on request.
-              Customers can delete individual documents at any time.
+              Every copy, including backups and superseded file versions, is gone within those 30
+              days. Customers can delete individual documents at any time.
             </Td>
           </tr>
           <tr>
@@ -223,17 +224,17 @@ export default function PrivacyPage() {
           </tr>
           <tr>
             <TdKey>Superseded file versions</TdKey>
-            <Td>90 days.</Td>
+            <Td>30 days.</Td>
           </tr>
           <tr>
             <TdKey>Backups</TdKey>
-            <Td>35 days, after which they are irreversibly deleted.</Td>
+            <Td>30 days, after which they are irreversibly deleted.</Td>
           </tr>
         </Table>
         <P>
           Customers may agree shorter retention for their organisation in writing, and we will
-          honour it. Data subject to a deletion request is not restored from backups; it expires
-          with the backup retention window.
+          honour it. Data subject to a deletion request is not restored from backups, and its
+          backup copies are irreversibly deleted within 30 days.
         </P>
       </Section>
 
@@ -292,9 +293,8 @@ export default function PrivacyPage() {
         <P>
           Customer data is <strong>never</strong> used to train or fine-tune any AI model, Parry&rsquo;s
           or any provider&rsquo;s, and is never shared across customers. This is enforced
-          contractually and by configuration: Google does not use data sent to Vertex AI to train its models, model
-          providers process it with zero data retention, and Parry is opted out of Deepgram&rsquo;s
-          model-improvement program.
+          contractually and by configuration: Google does not use data sent to Vertex AI to train its models, and
+          Parry is opted out of Deepgram&rsquo;s model-improvement program.
         </P>
         <P>
           Parry adapts to each customer using that customer&rsquo;s own preferences, corrections and
@@ -303,8 +303,9 @@ export default function PrivacyPage() {
         </P>
         <H3>9.2 Where AI processing runs</H3>
         <P>
-          Parry uses Google Gemini models and Anthropic Claude models, both served by Google Cloud
-          Vertex AI on its EU endpoint. Call audio for the real-time assistant goes only to
+          Parry uses Google Gemini models served by Google Cloud Vertex AI on its EU endpoint. Text
+          embeddings are computed by Vertex AI in the Netherlands, and document text recognition
+          runs on Google Cloud Document AI in the EU. Call audio for the real-time assistant goes only to
           Deepgram&rsquo;s EU endpoint (Section 16). No other AI provider receives customer data,
           and no configuration routes AI processing outside the EU.
         </P>

@@ -16,7 +16,7 @@ export default function SlaPage() {
       title="Service Level Agreement"
       meta={
         <>
-          <Meta label="Effective Date" value="November 29, 2026" />
+          <Meta label="Effective Date" value="December 6, 2026" />
           <Meta label="Version" value="1.1" />
           <Meta label="Applies to" value="app.parry-io.com and the Parry API" />
         </>
@@ -152,7 +152,7 @@ export default function SlaPage() {
           <tr><TdKey>Recovery Point Objective (RPO)</TdKey><Td>5 minutes, with continuous point-in-time recovery</Td></tr>
           <tr><TdKey>Recovery Time Objective (RTO)</TdKey><Td>1 hour to restore the database; 2 hours to restore the core platform</Td></tr>
           <tr><TdKey>Secondary services</TdKey><Td>RPO 1 hour; RTO 4 hours</Td></tr>
-          <tr><TdKey>Backup retention</TdKey><Td>35 days of automated daily backups</Td></tr>
+          <tr><TdKey>Backup retention</TdKey><Td>30 days of automated daily backups</Td></tr>
           <tr><TdKey>Redundancy</TdKey><Td>Synchronous standby in a second availability zone</Td></tr>
         </Table>
         <P>

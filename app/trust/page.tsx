@@ -123,7 +123,7 @@ export default function TrustPage() {
         </P>
         <H3>Where AI processing runs</H3>
         <P>
-          Parry uses Google Gemini models and Anthropic Claude models, both served by{" "}
+          Parry uses Google Gemini models served by{" "}
           <strong>Google Cloud Vertex AI on its EU endpoint</strong>. Text embeddings are computed
           by Vertex AI in the Netherlands. Live call audio is transcribed only on Deepgram&rsquo;s EU
           endpoint. No other AI provider receives customer data.
@@ -242,7 +242,7 @@ export default function TrustPage() {
         <Ul>
           <li>
             A high-availability database with a synchronous standby in a second zone, daily backups
-            retained for 35 days in the EU multi-region, and seven days of point-in-time recovery.
+            retained for 30 days in the EU multi-region, and seven days of point-in-time recovery.
           </li>
           <li>
             Recovery objectives: 5 minutes of data (RPO); 1 hour to restore the database and 2
@@ -271,7 +271,7 @@ export default function TrustPage() {
           <li>
             <strong>No training on customer data.</strong> Customer data is never used to train or
             fine-tune any AI model, ours or any provider&rsquo;s, and is never shared across
-            customers. Model providers process it with zero data retention.
+            customers. Google does not use data sent to Vertex AI to train its models.
           </li>
           <li>
             <strong>Customer-specific, not shared.</strong> Parry adapts to each customer using that
@@ -353,8 +353,8 @@ export default function TrustPage() {
           Customer data is kept for the term of the agreement and deleted within 30 days after it
           ends, or earlier on the customer&rsquo;s instruction, with written confirmation on
           request. Customers can delete individual documents at any time. Deletion covers derived
-          data, not only the original documents. Database backups expire within 35 days and
-          superseded file versions within 90 days. The security audit log, which holds no contract
+          data, not only the original documents. Every copy, including database backups and
+          superseded file versions, is gone within 30 days after the agreement ends. The security audit log, which holds no contract
           content, is kept for seven years.
         </P>
       </Section>

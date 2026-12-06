@@ -20,7 +20,7 @@ export type Subprocessor = {
 export type SubprocessorChange = { date: string; change: string };
 
 /** Bump on every change to this file or to either page's substance. */
-export const LEGAL_LAST_UPDATED = "November 29, 2026";
+export const LEGAL_LAST_UPDATED = "December 6, 2026";
 
 export const SUBPROCESSORS: ReadonlyArray<Subprocessor> = [
   {
@@ -33,7 +33,7 @@ export const SUBPROCESSORS: ReadonlyArray<Subprocessor> = [
   {
     name: "Google Cloud Vertex AI",
     purpose:
-      "Language-model inference with Google Gemini models and Anthropic Claude models served by Google Cloud, and text embeddings. The only AI provider that receives document content",
+      "Language-model inference with Google Gemini models, and text embeddings. The only AI provider that receives document content",
     location: "EU (Vertex AI EU endpoint; embeddings in the Netherlands)",
     safeguard: "Processing within the EU",
   },
@@ -67,6 +67,11 @@ export const SUBPROCESSORS: ReadonlyArray<Subprocessor> = [
 
 /** Newest first. Public record of every change to the list above. */
 export const SUBPROCESSOR_CHANGES: ReadonlyArray<SubprocessorChange> = [
+  {
+    date: "December 6, 2026",
+    change:
+      "Google Cloud Vertex AI now serves only Google Gemini models. Anthropic Claude models are no longer used.",
+  },
   {
     date: "November 29, 2026",
     change:
