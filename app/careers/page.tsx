@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 
 import { SiteFooter, SiteNav } from "@/components/SiteChrome";
-import { COMPANY_LINE, PROCESS, ROLES, TRACK_LABEL, type Track } from "@/components/careers/roles";
+import { COMPANY_LINE, ROLES, TRACK_LABEL, type Track } from "@/components/careers/roles";
 
 export const metadata: Metadata = {
   title: "Careers · Parry",
@@ -96,32 +96,11 @@ export default function CareersPage() {
           )}
         </section>
 
-        <section className="cr-process">
-          <div className="cr-section-head">
-            <h2>How we hire</h2>
-            <p>Four steps. Real work, no puzzles.</p>
-          </div>
-          <div className="cr-process-cols">
-            {TRACKS.map((t) => (
-              <div key={t}>
-                <h3>{TRACK_LABEL[t]}</h3>
-                <ol className="cr-steps">
-                  {PROCESS[t].map((s) => (
-                    <li key={s.step}>
-                      <strong>{s.step}</strong>
-                      <span>{s.detail}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
-          </div>
-          <p className="cr-fineprint">
-            New employees sign an employment agreement covering confidentiality and intellectual
-            property, complete a documented onboarding process including security training, and are
-            issued a managed, encrypted device.
-          </p>
-        </section>
+        <p className="cr-fineprint">
+          New employees sign an employment agreement covering confidentiality and intellectual
+          property, complete a documented onboarding process including security training, and are
+          issued a managed, encrypted device.
+        </p>
       </main>
       <SiteFooter />
     </div>

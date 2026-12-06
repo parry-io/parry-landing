@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { SiteFooter, SiteNav } from "@/components/SiteChrome";
 import ApplyForm from "@/components/careers/ApplyForm";
-import { COMPANY_LINE, PROCESS, ROLES, roleById, type Role } from "@/components/careers/roles";
+import { COMPANY_LINE, ROLES, roleById, type Role } from "@/components/careers/roles";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -136,31 +136,10 @@ export default async function RolePage({ params }: Params) {
           <article className="cr-role-body">
             <p className="cr-about">{role.about}</p>
 
-            <section className="cr-block cr-first">
-              <h2>Your first months</h2>
-              <ol>
-                {role.firstMonths.map((i) => (
-                  <li key={i}>{i}</li>
-                ))}
-              </ol>
-            </section>
-
             <Block title="What you will do" items={role.responsibilities} />
             <Block title="What we are looking for" items={role.requirements} />
             <Block title="Nice to have" items={role.niceToHave} />
             <Block title="What you get" items={role.offer} />
-
-            <section className="cr-block">
-              <h2>How we hire</h2>
-              <ol className="cr-steps">
-                {PROCESS[role.track].map((s) => (
-                  <li key={s.step}>
-                    <strong>{s.step}</strong>
-                    <span>{s.detail}</span>
-                  </li>
-                ))}
-              </ol>
-            </section>
 
             <section className="cr-block cr-company">
               <h2>About Parry</h2>

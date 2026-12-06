@@ -28,8 +28,6 @@ export type Role = {
   pitch: string;
   /** What the role is, in two or three sentences. */
   about: string;
-  /** What the first months look like: the concrete outcomes we expect. */
-  firstMonths: string[];
   responsibilities: string[];
   requirements: string[];
   niceToHave: string[];
@@ -62,11 +60,6 @@ export const ROLES: Role[] = [
     pitch: "Own the system end to end, from raw enterprise data to the screen a CFO reads.",
     about:
       "You would be one of the first engineers, working directly with the founders across the whole system: ingestion, the analysis pipeline, the retrieval layer, and the product a procurement lead actually reads. The product tells a CFO how much money was left on the table, so there is zero room for hallucinations. Every figure has to trace back to a line in a document.",
-    firstMonths: [
-      "Ship a feature end to end into production in your first weeks.",
-      "Take ownership of one core part of the pipeline: extraction, matching, or the commercial reasoning built on top of it.",
-      "Sit with an enterprise customer and turn what you see into the next thing we build.",
-    ],
     responsibilities: [
       "Own features end to end, from the data model through the API to the UI.",
       "Build the document pipeline: extraction, classification, deduplication, and the reasoning that turns them into decisions.",
@@ -107,11 +100,6 @@ export const ROLES: Role[] = [
     pitch: "Take Parry into a tier-1 enterprise and make it pay for itself on their own data.",
     about:
       "You are the engineer who sits closest to the customer. You connect Parry to an enterprise's systems, get their contracts, invoices and supplier mail flowing in, and stay until the first savings are measured and signed off. What you learn in the field becomes product: you turn a one-off integration into a connector, and a workaround into a feature.",
-    firstMonths: [
-      "Run a customer deployment end to end, from kickoff and security review to the first measured result.",
-      "Build or harden one integration so the next customer gets it in a few clicks.",
-      "Bring back the three things that slowed the deployment down, and fix at least one of them in the product.",
-    ],
     responsibilities: [
       "Lead technical onboarding for enterprise customers: data access, SSO, scoping, and a deployment plan everyone signs.",
       "Integrate with ERP and P2P systems, mailboxes and document repositories (SAP, Oracle, NetSuite, Coupa, Microsoft 365, Google Workspace, SharePoint).",
@@ -151,11 +139,6 @@ export const ROLES: Role[] = [
     pitch: "Open the conversations with the procurement and finance leaders who buy Parry.",
     about:
       "You will be the first dedicated sales development hire, working directly with the founders in New York. Your job is to find the enterprises where Parry will matter most, reach the people who own procurement and finance there, and turn a cold first message into a meeting they are glad they took.",
-    firstMonths: [
-      "Learn the product and the buyer well enough to explain, in two sentences, why Parry matters to a given CPO.",
-      "Build and work a target list of enterprise accounts with the founders.",
-      "Book qualified first meetings every week, and tell us which messages worked and why.",
-    ],
     responsibilities: [
       "Research target enterprises and map the buying group: CPO, VP Procurement, CFO, and their teams.",
       "Run personalised outbound across email, LinkedIn and phone. Thoughtful, not high-volume spray.",
@@ -188,21 +171,6 @@ export const ROLES: Role[] = [
 export const TRACK_LABEL: Record<Track, string> = {
   engineering: "Engineering",
   gtm: "Go-to-market",
-};
-
-export const PROCESS: Record<Track, { step: string; detail: string }[]> = {
-  engineering: [
-    { step: "Intro call", detail: "Thirty minutes with a founder: what you have built, and what you want to build next." },
-    { step: "Technical deep dive", detail: "A real problem from our system, talked through together. No whiteboard puzzles." },
-    { step: "Paid work sample", detail: "A focused piece of work, scoped to about a day, and paid." },
-    { step: "References & offer", detail: "We speak to people you have worked with, then make an offer." },
-  ],
-  gtm: [
-    { step: "Intro call", detail: "Thirty minutes with a founder about how you sell, and why Parry." },
-    { step: "Outbound exercise", detail: "Research one real target account and draft how you would open it." },
-    { step: "Meet the team", detail: "A working session with the founders on the market and the motion." },
-    { step: "References & offer", detail: "We speak to people you have worked with, then make an offer." },
-  ],
 };
 
 export function roleById(id: string): Role | undefined {
