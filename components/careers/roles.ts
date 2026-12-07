@@ -109,7 +109,7 @@ export const ROLES: Role[] = [
       "Applied LLM or document-processing work.",
     ],
     offer: [
-      "Salary and equity.",
+      "Competitive salary and significant equity.",
       "Your work decides whether a tier-1 customer renews.",
       "A direct line from the field to the roadmap.",
     ],
