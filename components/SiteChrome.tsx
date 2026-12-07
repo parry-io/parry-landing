@@ -2,7 +2,7 @@ import React from "react";
 
 /**
  * The nav and footer every standing page shares with the homepage (public/home.html):
- * same logo, same five section links, same "Book a demo" pill, same footer line.
+ * same logo, same five section links plus Careers, same "Book a demo" pill, same footer line.
  * Section links land on the homepage by hash (/#product), which home.html turns into a
  * scroll to that scene; /#book opens its booking form.
  */
@@ -38,6 +38,7 @@ export function SiteNav() {
             {label}
           </a>
         ))}
+        <a href="/careers">Careers</a>
       </div>
       <a className="site-cta" href="/#book">
         Book a demo

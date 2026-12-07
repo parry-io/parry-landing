@@ -1,4 +1,4 @@
-# Parry — full site text
+# Parry: full site text
 
 ## The commercial AI intelligence, execution, and autonomous platform for enterprises
 Using our proprietary, 100% accurate vertical procurement graph, Parry connects in a few clicks to the systems and repositories you define, consolidates one holistic source of truth for each of your vendors, provides intelligence, automatically executes approved activities and automates tedious processes.

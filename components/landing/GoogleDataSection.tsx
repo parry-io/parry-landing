@@ -23,17 +23,17 @@ import React from "react";
 const SCOPES: { scope: string; label: string; use: string }[] = [
   {
     scope: "drive.readonly",
-    label: "Google Drive — read-only",
+    label: "Google Drive: read-only",
     use: "Reads the contract, quote, and pricing documents you choose to import, so Parry can extract terms, renewal dates, and committed pricing into your deal record. Parry cannot create, modify, or delete anything in your Drive.",
   },
   {
     scope: "gmail.readonly",
-    label: "Gmail — read-only",
+    label: "Gmail: read-only",
     use: "Reads supplier email threads to identify active negotiations and extract quoted prices, terms, and deadlines into the deal they belong to.",
   },
   {
     scope: "gmail.send",
-    label: "Gmail — send",
+    label: "Gmail: send",
     use: "Sends supplier replies and follow-ups from your address, to the supplier addresses already on the deal. By default Parry drafts and a person approves before anything goes out; an administrator can raise the workspace's autonomy setting to let approved workflows send without per-message review. Parry never emails anyone outside the deal's suppliers.",
   },
   {
@@ -69,8 +69,8 @@ export default function GoogleDataSection() {
         <p className="mt-6 text-[1.02rem] md:text-[1.08rem] text-[var(--fg-2)] leading-[1.65]">
           Parry is a procurement platform for finance and procurement teams. It reads the
           contracts, quotes, and supplier email threads a company already has, extracts the
-          commercial terms buried in them — prices, renewal dates, escalators, committed
-          volumes — and uses that to flag overbilling, surface renewals before they auto-renew,
+          commercial terms buried in them (prices, renewal dates, escalators, committed
+          volumes) and uses that to flag overbilling, surface renewals before they auto-renew,
           and draft the supplier replies a buyer sends back.
         </p>
         <p className="mt-4 text-[1.02rem] md:text-[1.08rem] text-[var(--fg-2)] leading-[1.65]">

@@ -33,7 +33,7 @@ const ENTRIES: Entry[] = [
       {
         title: "Duplicate uploads caught earlier",
         body:
-          "Uploading the same document twice — from any entry point — is now detected before a second analysis is dispatched, so you are not billed twice for the same work and the pipeline does not fork.",
+          "Uploading the same document twice, from any entry point, is now detected before a second analysis is dispatched, so you are not billed twice for the same work and the pipeline does not fork.",
       },
     ],
   },
@@ -44,7 +44,7 @@ const ENTRIES: Entry[] = [
       {
         title: "Original documents are always kept",
         body:
-          "Every route that accepts a document — upload, batch upload, chat, email scan, and connected cloud storage — now stores the original file and records that it did. Previously some routes read a document for context and discarded it, so the source was not available to open later.",
+          "Every route that accepts a document (upload, batch upload, chat, email scan, and connected cloud storage) now stores the original file and records that it did. Previously some routes read a document for context and discarded it, so the source was not available to open later.",
       },
       {
         title: "Erasure now covers draft revisions",
@@ -65,7 +65,7 @@ const ENTRIES: Entry[] = [
       {
         title: "Contracts dropped into chat run the full pipeline",
         body:
-          "A contract attached in chat now goes through the same analysis as any other intake path — findings, opportunity, and supplier context — rather than being read for context and discarded.",
+          "A contract attached in chat now goes through the same analysis as any other intake path (findings, opportunity, and supplier context) rather than being read for context and discarded.",
       },
       {
         title: "Deal detail reads as a statement",
@@ -110,7 +110,7 @@ export default function ChangelogPage() {
           line with our customer notification policy.
         </P>
         <P>
-          Availability incidents are not recorded here — those are notified by email to each
+          Availability incidents are not recorded here. Those are notified by email to each
           customer&rsquo;s administrative contact and covered by our{" "}
           <a className="text-[var(--landing-accent-bright)] hover:underline" href="/sla">
             Service Level Agreement
@@ -127,7 +127,7 @@ export default function ChangelogPage() {
             </h2>
             {entry.significant ? (
               <span className="text-[11px] uppercase tracking-[0.14em] font-semibold px-2 py-0.5 rounded border border-[var(--landing-accent)]/40 text-[var(--landing-accent-bright)]">
-                Significant — customers notified
+                Significant: customers notified
               </span>
             ) : null}
           </div>
