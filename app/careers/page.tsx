@@ -78,10 +78,6 @@ export default function CareersPage() {
           )}
         </section>
 
-        <p className="cr-fineprint">
-          New hires sign confidentiality and IP terms, complete security training, and receive a
-          managed, encrypted device.
-        </p>
       </main>
       <SiteFooter />
     </div>
