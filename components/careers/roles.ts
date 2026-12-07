@@ -31,6 +31,8 @@ export type Role = {
   responsibilities: string[];
   requirements: string[];
   niceToHave: string[];
+  /** Heading for niceToHave; "Big plus" unless the role says otherwise. */
+  niceToHaveTitle?: string;
   offer: string[];
   /** The one optional question the form asks for this role. */
   question: string;
@@ -141,6 +143,7 @@ export const ROLES: Role[] = [
       "Curiosity about how large companies buy, and the discipline to research before you reach out.",
       "Based in New York, or willing to relocate.",
     ],
+    niceToHaveTitle: "Nice to have",
     niceToHave: [
       "Experience selling to procurement, finance, or the office of the CFO.",
       "Familiarity with Apollo, LinkedIn Sales Navigator, HubSpot, or Salesforce.",
