@@ -131,7 +131,8 @@ export const ROLES: Role[] = [
       "Answer inbound demo requests within hours.",
     ],
     requirements: [
-      "1–3 years in outbound sales development, ideally enterprise B2B SaaS.",
+      "1–3 years in outbound sales development.",
+      "B2B enterprise sales experience is a must.",
       "Excellent written and spoken English.",
       "Confident with senior executives. Resilient with no.",
       "Based in New York, or willing to relocate.",
@@ -141,11 +142,12 @@ export const ROLES: Role[] = [
       "Apollo, Sales Navigator, HubSpot or Salesforce.",
     ],
     offer: [
-      "Base salary, commission and equity.",
+      "Base $65K–$75K, plus $30K–$50K variable, and equity.",
       "Build the first go-to-market motion with the founders.",
       "A path to a closing role.",
     ],
     question: "Write the first two lines of a cold email to a Chief Procurement Officer about Parry.",
+    salaryRange: { min: 65000, max: 75000, currency: "USD", unit: "YEAR" },
     datePosted: "2026-12-06",
   },
 ];

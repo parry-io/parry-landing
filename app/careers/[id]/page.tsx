@@ -102,7 +102,7 @@ export default async function RolePage({ params }: Params) {
   if (!role) notFound();
 
   const pay = role.salaryRange
-    ? `${new Intl.NumberFormat("en-US", { style: "currency", currency: role.salaryRange.currency, maximumFractionDigits: 0 }).format(role.salaryRange.min)}–${new Intl.NumberFormat("en-US", { style: "currency", currency: role.salaryRange.currency, maximumFractionDigits: 0 }).format(role.salaryRange.max)}`
+    ? `Base ${new Intl.NumberFormat("en-US", { style: "currency", currency: role.salaryRange.currency, maximumFractionDigits: 0 }).format(role.salaryRange.min)}–${new Intl.NumberFormat("en-US", { style: "currency", currency: role.salaryRange.currency, maximumFractionDigits: 0 }).format(role.salaryRange.max)}`
     : null;
 
   return (
