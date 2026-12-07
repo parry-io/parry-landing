@@ -20,12 +20,6 @@ export const metadata: Metadata = {
   },
 };
 
-const PRINCIPLES: [string, string][] = [
-  ["Evidence over impression", "Every figure we ship traces back to a source. We work the same way."],
-  ["Ownership, end to end", "Small team, real scope. You own outcomes, not tickets."],
-  ["Close to the customer", "We build with tier-1 enterprises. Everyone talks to customers."],
-];
-
 const TRACKS: Track[] = ["engineering", "gtm"];
 
 export default function CareersPage() {
@@ -42,19 +36,8 @@ export default function CareersPage() {
             <a className="cr-btn" href="#roles">
               See open roles <span className="cr-count">{ROLES.length}</span>
             </a>
-            <span className="cr-hero-note">Applying takes about a minute.</span>
           </div>
         </header>
-
-        <section className="cr-principles" aria-label="How we work">
-          {PRINCIPLES.map(([t, d], i) => (
-            <div key={t}>
-              <span className="cr-num">0{i + 1}</span>
-              <h2>{t}</h2>
-              <p>{d}</p>
-            </div>
-          ))}
-        </section>
 
         <section id="roles" className="cr-roles">
           <div className="cr-section-head">
