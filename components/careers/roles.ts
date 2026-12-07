@@ -147,7 +147,7 @@ export const ROLES: Role[] = [
       "A path to a closing role.",
     ],
     question: "Write the first two lines of a cold email to a Chief Procurement Officer about Parry.",
-    salaryRange: { min: 65000, max: 75000, currency: "USD", unit: "YEAR" },
+    salaryRange: { min: 70000, max: 120000, currency: "USD", unit: "YEAR" },
     datePosted: "2026-12-06",
   },
 ];
