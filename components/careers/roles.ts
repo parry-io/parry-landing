@@ -66,8 +66,8 @@ export const ROLES: Role[] = [
     requirements: [
       "5+ years shipping production systems you owned.",
       "Strong Python and SQL. At home in TypeScript.",
-      "You know why a query is slow, and when a test proves nothing.",
-      "You would rather be corrected early than be right late.",
+      "Deep PostgreSQL and data modelling.",
+      "A track record of owning hard problems from design to production.",
     ],
     niceToHave: [
       "Applied LLM work: retrieval, evaluation, cost.",

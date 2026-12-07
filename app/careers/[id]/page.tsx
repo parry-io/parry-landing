@@ -47,7 +47,7 @@ function jobPosting(role: Role) {
       `<p>${esc(role.about)}</p>` +
       `<p><strong>What you will do</strong></p>${list(role.responsibilities)}` +
       `<p><strong>What we are looking for</strong></p>${list(role.requirements)}` +
-      `<p><strong>Nice to have</strong></p>${list(role.niceToHave)}`,
+      `<p><strong>Big plus</strong></p>${list(role.niceToHave)}`,
     identifier: { "@type": "PropertyValue", name: "Parry", value: role.id },
     datePosted: role.datePosted,
     validThrough,
@@ -138,7 +138,7 @@ export default async function RolePage({ params }: Params) {
 
             <Block title="What you will do" items={role.responsibilities} />
             <Block title="What we are looking for" items={role.requirements} />
-            <Block title="Nice to have" items={role.niceToHave} />
+            <Block title="Big plus" items={role.niceToHave} />
             <Block title="What you get" items={role.offer} />
           </article>
 
