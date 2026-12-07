@@ -2,7 +2,7 @@
  * The open roles, in one place: /careers lists them, /careers/[id] renders each one and its
  * JobPosting structured data, and the apply form sends the title with the application.
  *
- * Every role here must be one we would hire for today. Remove a role the day it is filled —
+ * Every role here must be one we would hire for today. Remove a role the day it is filled;
  * the page then says plainly that nothing is open.
  */
 
@@ -45,9 +45,6 @@ export type Role = {
 const TEL_AVIV: Place = { label: "Tel Aviv · Hybrid", locality: "Tel Aviv", country: "IL" };
 const NEW_YORK: Place = { label: "New York · On-site", locality: "New York", region: "NY", country: "US" };
 
-export const COMPANY_LINE =
-  "Parry is the intelligence and autonomous execution platform for enterprise procurement. It reads contracts, invoices and supplier mail, finds what is overpaid or about to renew, and negotiates the fix. Backed by top Israeli VCs and angels, and live with tier-1 enterprise customers.";
-
 export const ROLES: Role[] = [
   {
     id: "founding-engineer",
@@ -57,29 +54,27 @@ export const ROLES: Role[] = [
     place: TEL_AVIV,
     type: "Full-time",
     experience: "5+ years",
-    pitch: "Own the system end to end, from raw enterprise data to the screen a CFO reads.",
-    about:
-      "One of our first engineers, working with the founders across the whole system. Every figure we show a CFO has to trace back to a line in a document, so there is no room for hallucinations.",
+    pitch: "Own Parry end to end, from raw enterprise data to the number a CFO acts on.",
+    about: "One of our first engineers, building the whole system with the founders.",
     responsibilities: [
-      "Own features end to end: data model, API and UI.",
+      "Ship features end to end: data model, API, UI.",
       "Build the document pipeline and the reasoning on top of it.",
-      "Improve AI quality against a real evaluation harness.",
-      "Run production, and work directly with enterprise customers.",
+      "Raise AI quality against a real evaluation harness.",
+      "Run production and work with enterprise customers.",
     ],
     requirements: [
-      "5+ years building production systems you owned.",
+      "5+ years shipping production systems you owned.",
       "Strong Python and SQL. Comfortable in TypeScript.",
-      "Deep PostgreSQL, and tests that actually catch regressions.",
+      "Deep PostgreSQL. Tests that catch real regressions.",
       "Direct, evidence-led communication.",
     ],
     niceToHave: [
-      "ERP and enterprise API integrations (SAP, Oracle, NetSuite, Coupa).",
+      "ERP integrations: SAP, Oracle, NetSuite, Coupa.",
       "Applied LLM work: evaluation and retrieval.",
-      "Google Cloud, Terraform, or SOC 2 experience.",
     ],
     offer: [
-      "Founding-team impact and significant equity.",
-      "Hard AI and data problems, where being right is the product.",
+      "Founding-team scope and significant equity.",
+      "Hard AI problems where being right is the product.",
       "Direct work with the founders and customers.",
     ],
     question: "What is the hardest system you have owned in production, and what broke?",
@@ -93,20 +88,19 @@ export const ROLES: Role[] = [
     place: TEL_AVIV,
     type: "Full-time",
     experience: "3+ years",
-    pitch: "Take Parry into a tier-1 enterprise and make it pay for itself on their own data.",
-    about:
-      "The engineer closest to the customer. You connect Parry to an enterprise's systems, stay until the first savings are signed off, and turn what you learn in the field into product.",
+    pitch: "Deploy Parry inside tier-1 enterprises and prove the savings on their data.",
+    about: "The engineer closest to the customer. You take an enterprise from first data to signed-off savings, and turn field lessons into product.",
     responsibilities: [
-      "Lead technical onboarding: data access, SSO and the deployment plan.",
-      "Integrate with ERPs, mailboxes and document stores.",
-      "Write production code that graduates into the core product.",
-      "Own the customer's technical health after go-live.",
+      "Lead technical onboarding: data access, SSO, deployment plan.",
+      "Integrate ERPs, mailboxes and document stores.",
+      "Write production code that graduates into the core.",
+      "Own customer health after go-live.",
     ],
     requirements: [
       "3+ years as a customer-facing engineer: forward deployed, solutions or integrations.",
-      "Solid Python and SQL. You get data moving from an unfamiliar API fast.",
-      "Enterprise systems: REST and SOAP APIs, SAML and OIDC.",
-      "Clear with a CPO and an IT admin alike, and open to travel.",
+      "Solid Python and SQL. Unfamiliar APIs do not slow you down.",
+      "Enterprise systems: REST, SOAP, SAML, OIDC.",
+      "Equally clear with a CPO and an IT admin. Open to travel.",
     ],
     niceToHave: [
       "SAP, Oracle, NetSuite or Coupa.",
@@ -128,19 +122,18 @@ export const ROLES: Role[] = [
     place: NEW_YORK,
     type: "Full-time",
     experience: "1–3 years",
-    pitch: "Open the conversations with the procurement and finance leaders who buy Parry.",
-    about:
-      "Our first sales development hire, working with the founders in New York. Find the enterprises where Parry matters most, and turn cold outreach into meetings.",
+    pitch: "Open conversations with the procurement and finance leaders who buy Parry.",
+    about: "Our first sales development hire, working with the founders in New York.",
     responsibilities: [
       "Research target accounts and map the buying group.",
-      "Run personalised outbound across email, LinkedIn and phone.",
+      "Run personalised outbound: email, LinkedIn, phone.",
       "Qualify interest and book meetings for the founders.",
-      "Follow up on inbound demo requests within hours.",
+      "Answer inbound demo requests within hours.",
     ],
     requirements: [
       "1–3 years in outbound sales development, ideally enterprise B2B SaaS.",
       "Excellent written and spoken English.",
-      "Confident with senior executives, and resilient when they say no.",
+      "Confident with senior executives. Resilient with no.",
       "Based in New York, or willing to relocate.",
     ],
     niceToHave: [

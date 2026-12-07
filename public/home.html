@@ -703,7 +703,7 @@ window.PARRY_ANALYTICS = { ga4: '', gtm: '', posthogKey: '', posthogHost: 'https
 <div id="mri" aria-hidden="true">
   <i class="scanline" id="scanline"></i><i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br bc"></i>
   <div class="mri-l"><b>SPEND MRI</b><span>Slice <em id="mriSlice">000</em> / 120</span><span>Elapsed <em id="mriTime">00:00</em> / 30:00</span></div>
-  <div class="mri-r" id="mriFind"><div><span>SLA credits never claimed<small>incident logs × SLA terms</small></span><em data-v="$96K">—</em></div><div><span>Usage outside the commit<small>marketplace bills × EDP</small></span><em data-v="$1.3M">—</em></div><div><span>One product, four prices<small>order forms × entities</small></span><em data-v="4 BUs">—</em></div><div><span>FX clause ignored on EUR invoices<small>invoices × MSA §7</small></span><em data-v="2.4%">—</em></div><div><span>New discount threshold, 3% away<small>usage × rate card</small></span><em data-v="$180K">—</em></div></div>
+  <div class="mri-r" id="mriFind"><div><span>SLA credits never claimed<small>incident logs × SLA terms</small></span><em data-v="$96K">–</em></div><div><span>Usage outside the commit<small>marketplace bills × EDP</small></span><em data-v="$1.3M">–</em></div><div><span>One product, four prices<small>order forms × entities</small></span><em data-v="4 BUs">–</em></div><div><span>FX clause ignored on EUR invoices<small>invoices × MSA §7</small></span><em data-v="2.4%">–</em></div><div><span>New discount threshold, 3% away<small>usage × rate card</small></span><em data-v="$180K">–</em></div></div>
 </div>
 <div class="lift" id="lift"><b>$48.00</b><span>billed per seat · Invoice 2291, line 4</span><em>Contract rate: “USD $42.00 per Named User per month” · MSA §9.2</em></div>
 <div class="gate" id="gate">
@@ -1417,7 +1417,7 @@ function mriFrame(w) { MRI_.classList.toggle('on', w > .5); if (w < .01) { U.sca
   { const sl = document.getElementById('scanline'); Q0.set(0, U.scanY.value, 0).applyMatrix4(W).project(camera); sl.style.left = (cx - r * 1.12) + 'px'; sl.style.width = (r * 2.24) + 'px'; sl.style.top = ((-Q0.y * .5 + .5) * innerHeight) + 'px'; sl.style.opacity = U.scanW.value; }
   const p = Math.min(1, cyc / .85); document.getElementById('mriSlice').textContent = String(Math.round(p * 120)).padStart(3, '0');
   const sec = Math.round(p * 1800); document.getElementById('mriTime').textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
-  [...MRI_.querySelectorAll('.mri-r div')].forEach((d, k) => { const hit = p > .1 + k * .14, e = d.querySelector('em'); d.classList.toggle('hit', hit); const t = hit ? e.dataset.v : '—'; if (e.textContent !== t) e.textContent = t; }); }
+  [...MRI_.querySelectorAll('.mri-r div')].forEach((d, k) => { const hit = p > .1 + k * .14, e = d.querySelector('em'); d.classList.toggle('hit', hit); const t = hit ? e.dataset.v : '–'; if (e.textContent !== t) e.textContent = t; }); }
 const finalCamM = { pos: new THREE.Vector3(0, 1.45, 14.5), look: new THREE.Vector3(0, 1.25, 0) };
 const finalCam = { pos: new THREE.Vector3(0, 1.15, 8.4), look: new THREE.Vector3(0, .95, 0) };
 const casesCam = { pos: new THREE.Vector3(0, .5, 7.2), look: new THREE.Vector3(0, .05, 0) }, whyCam = { pos: new THREE.Vector3(0, .45, 7.6), look: new THREE.Vector3(0, .12, 0) };

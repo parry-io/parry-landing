@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { SiteFooter, SiteNav } from "@/components/SiteChrome";
 import ApplyForm from "@/components/careers/ApplyForm";
-import { COMPANY_LINE, ROLES, roleById, type Role } from "@/components/careers/roles";
+import { ROLES, roleById, type Role } from "@/components/careers/roles";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -44,7 +44,7 @@ function jobPosting(role: Role) {
     "@type": "JobPosting",
     title: role.title,
     description:
-      `<p>${esc(COMPANY_LINE)}</p><p>${esc(role.about)}</p>` +
+      `<p>${esc(role.about)}</p>` +
       `<p><strong>What you will do</strong></p>${list(role.responsibilities)}` +
       `<p><strong>What we are looking for</strong></p>${list(role.requirements)}` +
       `<p><strong>Nice to have</strong></p>${list(role.niceToHave)}`,
@@ -140,11 +140,6 @@ export default async function RolePage({ params }: Params) {
             <Block title="What we are looking for" items={role.requirements} />
             <Block title="Nice to have" items={role.niceToHave} />
             <Block title="What you get" items={role.offer} />
-
-            <section className="cr-block cr-company">
-              <h2>About Parry</h2>
-              <p>{COMPANY_LINE}</p>
-            </section>
           </article>
 
           <aside id="apply" className="cr-apply" aria-label={`Apply for ${role.title}`}>

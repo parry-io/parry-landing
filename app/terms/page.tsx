@@ -47,8 +47,8 @@ export default function TermsPage() {
             </P>
             <P>
               <strong>Precedence.</strong> Where your organisation has signed a separate written
-              agreement with Parry — a master services agreement, order form, or data processing
-              addendum — that agreement governs and prevails over these Terms to the extent of any
+              agreement with Parry (a master services agreement, order form, or data processing
+              addendum), that agreement governs and prevails over these Terms to the extent of any
               conflict. These Terms apply in full to website visitors, evaluation access, pilots,
               and trials where no such agreement is in place.
             </P>
@@ -100,7 +100,7 @@ export default function TermsPage() {
 
           <Section n="5" title="Third-Party Integrations, Including Google">
             <P>
-              The Services can connect to third-party systems at your instruction — including Google
+              The Services can connect to third-party systems at your instruction, including Google
               Workspace (Gmail and Google Drive), Microsoft, and document and finance platforms.
               Connecting an integration is optional and is initiated by your users.
             </P>
@@ -267,11 +267,11 @@ export default function TermsPage() {
 
           <Section n="18" title="General">
             <Ul>
-              <li><strong>Assignment</strong> — neither party may assign these Terms without the other&rsquo;s consent, except to a successor in a merger, acquisition, or sale of substantially all assets.</li>
-              <li><strong>Severability</strong> — if any provision is held unenforceable, the rest remains in force.</li>
-              <li><strong>No waiver</strong> — failure to enforce a provision is not a waiver of it.</li>
-              <li><strong>Force majeure</strong> — neither party is liable for delay or failure caused by events beyond its reasonable control.</li>
-              <li><strong>Entire agreement</strong> — these Terms, the Privacy Policy, and any signed agreement are the entire agreement between the parties on this subject.</li>
+              <li><strong>Assignment:</strong> neither party may assign these Terms without the other&rsquo;s consent, except to a successor in a merger, acquisition, or sale of substantially all assets.</li>
+              <li><strong>Severability:</strong> if any provision is held unenforceable, the rest remains in force.</li>
+              <li><strong>No waiver:</strong> failure to enforce a provision is not a waiver of it.</li>
+              <li><strong>Force majeure:</strong> neither party is liable for delay or failure caused by events beyond its reasonable control.</li>
+              <li><strong>Entire agreement:</strong> these Terms, the Privacy Policy, and any signed agreement are the entire agreement between the parties on this subject.</li>
             </Ul>
           </Section>
 
@@ -285,7 +285,7 @@ export default function TermsPage() {
           </Section>
 
           <p className="mt-16 pt-8 border-t border-[var(--landing-border)]/50 text-center text-xs text-[var(--landing-text-tertiary)] italic">
-            Parry.io Ltd. — Terms of Service v1.0 — Last Updated August 3, 2026
+            Parry.io Ltd. · Terms of Service v1.0 · Last Updated August 3, 2026
           </p>
     </DocPage>
   );

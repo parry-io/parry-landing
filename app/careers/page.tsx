@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 
 import { SiteFooter, SiteNav } from "@/components/SiteChrome";
-import { COMPANY_LINE, ROLES, TRACK_LABEL, type Track } from "@/components/careers/roles";
+import { ROLES, TRACK_LABEL, type Track } from "@/components/careers/roles";
 
 export const metadata: Metadata = {
   title: "Careers · Parry",
@@ -21,9 +21,9 @@ export const metadata: Metadata = {
 };
 
 const PRINCIPLES: [string, string][] = [
-  ["Evidence over impression", "Our product tells a CFO how much money was left on the table. Every figure traces back to a line in a document, and we work the same way."],
-  ["Ownership, end to end", "Small team, real scope. You own an outcome from the first conversation to production, not a ticket in the middle of it."],
-  ["Close to the customer", "We build with tier-1 enterprises, not for an imagined user. Everyone here talks to customers."],
+  ["Evidence over impression", "Every figure we ship traces back to a source. We work the same way."],
+  ["Ownership, end to end", "Small team, real scope. You own outcomes, not tickets."],
+  ["Close to the customer", "We build with tier-1 enterprises. Everyone talks to customers."],
 ];
 
 const TRACKS: Track[] = ["engineering", "gtm"];
@@ -38,12 +38,11 @@ export default function CareersPage() {
           <h1>
             Build the commercial brain <em>of the enterprise.</em>
           </h1>
-          <p className="cr-lede">{COMPANY_LINE}</p>
           <div className="cr-hero-actions">
             <a className="cr-btn" href="#roles">
               See open roles <span className="cr-count">{ROLES.length}</span>
             </a>
-            <span className="cr-hero-note">Applying takes about a minute. A LinkedIn profile is enough.</span>
+            <span className="cr-hero-note">Applying takes about a minute.</span>
           </div>
         </header>
 
@@ -97,9 +96,8 @@ export default function CareersPage() {
         </section>
 
         <p className="cr-fineprint">
-          New employees sign an employment agreement covering confidentiality and intellectual
-          property, complete a documented onboarding process including security training, and are
-          issued a managed, encrypted device.
+          New hires sign confidentiality and IP terms, complete security training, and receive a
+          managed, encrypted device.
         </p>
       </main>
       <SiteFooter />

@@ -4,7 +4,7 @@ import React, { useRef, useState } from "react";
 import { Check, FileText, Linkedin, Loader2, Upload, X } from "lucide-react";
 
 /**
- * The application form on /careers/[id]. Three required fields — name, email, LinkedIn —
+ * The application form on /careers/[id]. Three required fields (name, email, LinkedIn)
  * and an optional PDF CV, links and one role question. It posts to /api/contact (the site's
  * contact service, services/site-contact) as kind "apply", which emails the hiring team.
  */
@@ -164,7 +164,7 @@ export default function ApplyForm({ roleTitle, question }: { roleTitle: string; 
     <form className="ap-card" onSubmit={submit} noValidate>
       <div className="ap-head">
         <h2>Apply for this role</h2>
-        <p>About a minute. Your LinkedIn profile is enough — a CV is optional.</p>
+        <p>About a minute. A CV is optional.</p>
       </div>
 
       <label className="ap-field">
@@ -275,7 +275,7 @@ export default function ApplyForm({ roleTitle, question }: { roleTitle: string; 
 
       {status === "error" ? (
         <p className="ap-error" role="alert">
-          That did not go through. Please try again in a moment — your answers are still here.
+          That did not go through. Please try again in a moment. Your answers are still here.
         </p>
       ) : null}
 

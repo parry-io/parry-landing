@@ -26,7 +26,7 @@ const DOES: { title: string; body: string }[] = [
   },
   {
     title: "Extracts the commercial terms",
-    body: "Unit prices, renewal and termination dates, notice periods, escalators, committed volumes — pulled out of the documents and attached to the supplier record.",
+    body: "Unit prices, renewal and termination dates, notice periods, escalators, committed volumes, pulled out of the documents and attached to the supplier record.",
   },
   {
     title: "Tells you when the terms are broken",
@@ -48,8 +48,8 @@ export default function WhatParryDoesSection() {
         </h2>
         <p className="mt-5 text-[1.02rem] md:text-[1.08rem] text-[var(--fg-2)] leading-[1.65] max-w-[760px]">
           Companies sign supplier contracts and then lose track of what they agreed to. The prices,
-          renewal dates, and commitments end up buried in PDFs and email threads that nobody rereads
-          — so invoices drift above the contracted rate and contracts auto-renew on the supplier&rsquo;s
+          renewal dates, and commitments end up buried in PDFs and email threads that nobody rereads,
+          so invoices drift above the contracted rate and contracts auto-renew on the supplier&rsquo;s
           terms. Parry reads those documents and threads, pulls the commercial terms out of them, and
           puts them somewhere a buyer can act on.
         </p>

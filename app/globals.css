@@ -560,7 +560,6 @@ body {
 .cr-hero { max-width: 820px; padding-bottom: 56px; }
 .cr-hero h1 { font-weight: 500; font-size: clamp(40px, 6.2vw, 76px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 26px; }
 .cr-hero h1 em { font-style: normal; background: linear-gradient(90deg, #067A50, #10B47A); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.cr-lede { font-size: 18px; line-height: 1.65; max-width: 700px; margin: 0; }
 .cr-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 34px; }
 .cr-hero-note { font-size: 14px; color: var(--fg-3); }
 .cr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--fg); color: #fff; padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 15px; border: 0; cursor: pointer; transition: background .2s, transform .2s; }
@@ -610,7 +609,6 @@ body {
 .cr-block > ul { list-style: none; margin: 0; padding: 0; }
 .cr-block > ul li { position: relative; padding-left: 24px; margin-bottom: 10px; }
 .cr-block > ul li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 8px; height: 8px; border-radius: 2px; background: linear-gradient(135deg, #067A50, #10B47A); transform: rotate(45deg); }
-.cr-company p { color: var(--fg-3); font-size: 15px; }
 
 /* apply card */
 .cr-apply { position: sticky; top: 100px; scroll-margin-top: 100px; }
