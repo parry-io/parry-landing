@@ -337,12 +337,12 @@ export default function PrivacyPage() {
             Chrome Web Store policies.
           </li>
         </Ul>
-        <H3>9.5 Google API Services: Limited Use (Gmail and Drive)</H3>
-        <P>When you connect a Google account, Parry requests the following OAuth scopes solely to provide its contract-negotiation and deal-management features:</P>
+        <H3>9.5 Google API Services: Limited Use (Gmail)</H3>
+        <P>When an administrator connects your organisation&rsquo;s Google Workspace mailbox, Parry requests the following OAuth scopes solely to run its purchase-request and supplier-sourcing features:</P>
         <Ul>
-          <li><strong>Gmail read (gmail.readonly)</strong>: to detect active contract and supplier email threads, read their content, and extract deal terms, pricing, and negotiation context.</li>
-          <li><strong>Gmail send (gmail.send)</strong>: to send negotiation replies and follow-ups on your behalf, addressed to the suppliers already on the deal. By default Parry prepares a draft and a user approves it before it is sent; a customer administrator may raise the workspace&rsquo;s autonomy setting so that approved workflows send without per-message review.</li>
-          <li><strong>Google Drive read-only (drive.readonly)</strong>: to read the specific contract documents you choose to analyze.</li>
+          <li><strong>Gmail send (gmail.send)</strong>: to send requests for quotes, reminders and supplier messages from the connected mailbox, only to the suppliers on that purchase request. By default a person approves every message before it is sent; a customer administrator may raise the autonomy level so that requests for quotes and reminders within amount limits they set are sent without per-message review.</li>
+          <li><strong>Gmail read (gmail.readonly)</strong>: to read the suppliers&rsquo; replies to the emails Parry sent. Parry lists only the identifiers of new messages and downloads a message only when it belongs to a thread Parry started; the rest of the mailbox is never opened or stored.</li>
+          <li><strong>Sign-in identity and email address (openid, email)</strong>: to identify which mailbox is connected.</li>
         </Ul>
         <P>Parry&rsquo;s use of information received from Google APIs adheres to the{" "}
           <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" className={A}>Google API Services User Data Policy</a>, including the Limited Use requirements. Specifically:</P>

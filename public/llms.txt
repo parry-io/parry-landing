@@ -26,4 +26,4 @@ Parry is based in New York. Book a demo or a Spend MRI at https://www.parry-io.c
 - [Changelog](https://www.parry-io.com/changelog)
 - [Privacy](https://www.parry-io.com/privacy)
 - [Terms](https://www.parry-io.com/terms)
-- [Google user data](https://www.parry-io.com/google-data): how Parry uses Gmail and Google Drive data, including the Limited Use disclosure
+- [Google user data](https://www.parry-io.com/google-data): how Parry uses Gmail data, including the Limited Use disclosure

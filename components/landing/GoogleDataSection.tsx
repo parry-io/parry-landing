@@ -13,33 +13,29 @@ import React from "react";
  * always-rendered text. Do not add `whileInView` / `initial={{opacity:0}}`
  * here — that is the whole point of the section.
  *
- * The scope table must stay in sync with the scopes actually requested:
- *   backend/services/gmail_service.py   — gmail.readonly, gmail.send, userinfo.email
- *   backend/services/oauth_google.py    — drive.readonly
- * and with Privacy Policy §9.5. If a scope changes in one place, change it
- * in all three or the verification submission will be inconsistent.
+ * The scope table must stay in sync with the scopes the parry app actually
+ * requests (parry-io/parry, GOOGLE_SCOPES in backend/app/core/adapters/
+ * mail_endpoints.py: openid, email, gmail.send, gmail.readonly; no Drive),
+ * with the Data access page of the prod Google Auth Platform project, and
+ * with Privacy Policy §9.5. If a scope changes in one place, change it in
+ * all of them or the verification submission will be inconsistent.
  * ─────────────────────────────────────────────────────────────────── */
 
 const SCOPES: { scope: string; label: string; use: string }[] = [
   {
-    scope: "drive.readonly",
-    label: "Google Drive: read-only",
-    use: "Reads the contract, quote, and pricing documents you choose to import, so Parry can extract terms, renewal dates, and committed pricing into your deal record. Parry cannot create, modify, or delete anything in your Drive.",
+    scope: "gmail.send",
+    label: "Gmail: send",
+    use: "Sends requests for quotes, reminders and supplier messages from your organisation's connected mailbox, only to the suppliers on that purchase request. By default a person approves every message before it goes out; an administrator can raise the autonomy level so that requests for quotes and reminders within amount limits they set are sent without per-message review.",
   },
   {
     scope: "gmail.readonly",
     label: "Gmail: read-only",
-    use: "Reads supplier email threads to identify active negotiations and extract quoted prices, terms, and deadlines into the deal they belong to.",
+    use: "Reads the suppliers' replies to the emails Parry sent, so their quotes and answers land on the right purchase request. Parry lists only the identifiers of new messages and downloads a message only when it belongs to a thread Parry started; the rest of the mailbox is never opened or stored. Parry cannot delete or change any email.",
   },
   {
-    scope: "gmail.send",
-    label: "Gmail: send",
-    use: "Sends supplier replies and follow-ups from your address, to the supplier addresses already on the deal. By default Parry drafts and a person approves before anything goes out; an administrator can raise the workspace's autonomy setting to let approved workflows send without per-message review. Parry never emails anyone outside the deal's suppliers.",
-  },
-  {
-    scope: "userinfo.email",
-    label: "Email address",
-    use: "Identifies which mailbox or Drive account is connected, so the connection can be labelled and disconnected later.",
+    scope: "openid, email",
+    label: "Sign-in identity and email address",
+    use: "Identifies which mailbox is connected, so the connection can be labelled, checked and disconnected later.",
   },
 ];
 
@@ -74,9 +70,10 @@ export default function GoogleDataSection() {
           and draft the supplier replies a buyer sends back.
         </p>
         <p className="mt-4 text-[1.02rem] md:text-[1.08rem] text-[var(--fg-2)] leading-[1.65]">
-          Connecting a Google account is optional. It is how you get contracts out of Google
-          Drive and negotiation threads out of Gmail without forwarding or re-uploading them by
-          hand. If you connect one, Parry requests these scopes and uses them only as described:
+          Connecting a Google mailbox is optional. An administrator connects the organisation&rsquo;s
+          Google Workspace mailbox so that Parry can send requests for quotes to suppliers from it
+          and read the suppliers&rsquo; replies. If you connect one, Parry requests these scopes and
+          uses them only as described:
         </p>
 
         <div className="mt-8 overflow-x-auto rounded-[var(--radius)] border border-[var(--line-strong)]">
@@ -138,10 +135,10 @@ export default function GoogleDataSection() {
           Storage, retention, and revoking access
         </h3>
         <p className="mt-3 text-[0.95rem] text-[var(--fg-2)] leading-[1.65]">
-          Documents and email content retrieved from Google are stored inside your
+          Supplier replies retrieved from Gmail are stored inside your
           organisation&rsquo;s own tenant, encrypted at rest, hosted in the European Union, and
           retained for the window set in your agreement. OAuth tokens are encrypted at rest with
-          application-managed keys. You can disconnect a Google account at any time from Parry&rsquo;s
+          application-managed keys. You can disconnect the mailbox at any time from Parry&rsquo;s
           integration settings, or revoke Parry&rsquo;s access directly at{" "}
           <a
             href="https://myaccount.google.com/permissions"

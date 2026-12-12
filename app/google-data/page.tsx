@@ -10,7 +10,7 @@ import GoogleDataSection from "../../components/landing/GoogleDataSection";
 export const metadata: Metadata = {
   title: "How Parry uses Google user data · Parry",
   description:
-    "What Parry does with Gmail and Google Drive data, the scopes it requests, and its Limited Use commitments.",
+    "What Parry does with Gmail data, the scopes it requests, and its Limited Use commitments.",
   alternates: { canonical: "https://www.parry-io.com/google-data" },
   robots: { index: true, follow: true },
 };
