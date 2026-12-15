@@ -276,19 +276,24 @@ export default function PrivacyPage() {
         <H3>7.2 Our website (Parry as controller)</H3>
         <P>
           When you visit parry-io.com or send us a form from it, Parry is the controller of the
-          personal data involved. In addition to the providers listed above, the following service
-          providers process it on our behalf:
+          personal data involved. Besides the providers listed above (which include Google Cloud and
+          Google Workspace), the following service providers process it on our behalf:
         </P>
         <Ul>
           <li>
-            <strong>Vercel Inc.</strong> (United States) hosts and delivers the website and receives
-            the technical data of each request, such as IP address and browser user agent. Transfers
-            rely on the European Commission&rsquo;s Standard Contractual Clauses.
+            <strong>Vercel Inc.</strong> (United States) hosts and delivers the website. Every request
+            passes through it, including the technical data of each request (such as IP address and
+            browser user agent) and the content of forms and job applications sent from the site.
+            Transfers rely on the European Commission&rsquo;s Standard Contractual Clauses.
           </li>
           <li>
-            <strong>Google Cloud</strong> (Cloud Run, EU, Frankfurt) runs the service that receives
-            the demo and Spend MRI request forms, job applications and the website&rsquo;s
-            first-party usage events.
+            <strong>Google Cloud</strong> (Cloud Run, EU) runs the service that receives the demo and
+            Spend MRI request forms, job applications and the website&rsquo;s first-party usage
+            events, and the investor data room.
+          </li>
+          <li>
+            <strong>Google Fonts</strong> (Google LLC, United States) serves the fonts of the home
+            page and receives the IP address and browser user agent of each visitor who loads it.
           </li>
           <li>
             <strong>Google Workspace</strong>, listed above, delivers form submissions and job
@@ -307,6 +312,10 @@ export default function PrivacyPage() {
           United States, we rely on the European Commission&rsquo;s Standard Contractual Clauses together
           with encryption and access controls. Details of the mechanism for each sub-processor are
           available on request.
+        </P>
+        <P>
+          For visitors to our website at parry-io.com, the transfers described in Section 7.2 also
+          apply.
         </P>
       </Section>
 

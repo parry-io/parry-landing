@@ -1,4 +1,4 @@
 Contact: mailto:security@parry-io.com
-Expires: 2027-12-15T00:00:00.000Z
+Expires: 2027-11-30T00:00:00.000Z
 Canonical: https://www.parry-io.com/.well-known/security.txt
 Policy: https://www.parry-io.com/trust
