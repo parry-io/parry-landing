@@ -8,15 +8,14 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
 
-// The investor data room runs as its own service on Cloud Run (project
-// rising-ocean-484208-i7, europe-west1). We proxy /data-room/* to it so it's
+// The investor data room runs as its own service on Cloud Run (europe-west1). We proxy /data-room/* to it so it's
 // served under parry-io.com/data-room with no subdomain. basePath on that
 // service keeps its assets under /data-room/_next, which this rewrite covers.
 const DATA_ROOM_ORIGIN = "https://parry-dataroom-534595816078.europe-west1.run.app";
 
 // The homepage is a single self-contained page (public/home.html: three.js brain, scroll film).
 // Its booking form and first-party analytics post to a small Cloud Run service
-// (parry-site-contact, project rising-ocean-484208-i7, europe-west3) through these same-origin
+// (parry-site-contact, europe-west3) through these same-origin
 // rewrites, so the page needs no CORS and the service URL never appears in the browser.
 const SITE_API_ORIGIN = "https://parry-site-contact-534595816078.europe-west3.run.app";
 
