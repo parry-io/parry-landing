@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const A = "text-[var(--landing-accent-bright)] hover:underline";
-const VERSION = "1.4";
+const VERSION = "1.5";
 
 export default function PrivacyPage() {
   return (
@@ -273,6 +273,28 @@ export default function PrivacyPage() {
           We do <strong>not</strong> sell personal data and do <strong>not</strong> share it for
           advertising.
         </P>
+        <H3>7.2 Our website (Parry as controller)</H3>
+        <P>
+          When you visit parry-io.com or send us a form from it, Parry is the controller of the
+          personal data involved. In addition to the providers listed above, the following service
+          providers process it on our behalf:
+        </P>
+        <Ul>
+          <li>
+            <strong>Vercel Inc.</strong> (United States) hosts and delivers the website and receives
+            the technical data of each request, such as IP address and browser user agent. Transfers
+            rely on the European Commission&rsquo;s Standard Contractual Clauses.
+          </li>
+          <li>
+            <strong>Google Cloud</strong> (Cloud Run, EU, Frankfurt) runs the service that receives
+            the demo and Spend MRI request forms, job applications and the website&rsquo;s
+            first-party usage events.
+          </li>
+          <li>
+            <strong>Google Workspace</strong>, listed above, delivers form submissions and job
+            applications to Parry&rsquo;s mailbox.
+          </li>
+        </Ul>
       </Section>
 
       <Section n="8" title="International Data Transfers">

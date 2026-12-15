@@ -20,7 +20,7 @@ export type Subprocessor = {
 export type SubprocessorChange = { date: string; change: string };
 
 /** Bump on every change to this file or to either page's substance. */
-export const LEGAL_LAST_UPDATED = "December 6, 2026";
+export const LEGAL_LAST_UPDATED = "December 15, 2026";
 
 export const SUBPROCESSORS: ReadonlyArray<Subprocessor> = [
   {
