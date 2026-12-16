@@ -22,9 +22,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 log = logging.getLogger("contact")
 
-TO = os.environ.get("CONTACT_TO", "shuki@parry-io.com")
+# Required, no default: this repo is public, so the recipient lives only on the Cloud Run service.
+TO = os.environ.get("CONTACT_TO", "").strip()
 # Comma-separated; set on the Cloud Run service (this repo is public, so the hiring list lives there).
-CAREERS_TO = [a.strip() for a in os.environ.get("CAREERS_TO", TO).split(",") if a.strip()]
+CAREERS_TO = [a.strip() for a in (os.environ.get("CAREERS_TO") or TO).split(",") if a.strip()]
 CAREERS_TAG = "[Careers from the website]"
 FROM = os.environ.get("CONTACT_FROM", "notifications@parry-io.com")
 SMTP_SERVER = os.environ.get("SMTP_SERVER", "smtp.gmail.com")
@@ -221,6 +222,9 @@ class H(BaseHTTPRequestHandler):
         if not (EMAIL_USER and EMAIL_PASS):
             log.error("SMTP credentials missing")
             return self._json(503, {"ok": False, "error": "config"})
+        if not (CAREERS_TO if d["kind"] == "apply" else TO):
+            log.error("CONTACT_TO / CAREERS_TO missing")
+            return self._json(503, {"ok": False, "error": "config"})
         try:
             send_application(d, cv) if d["kind"] == "apply" else send(d)
         except Exception as e:  # never echo SMTP details to the browser
@@ -234,4 +238,6 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    if not TO:
+        log.error("CONTACT_TO is not set: form submissions are refused with 503 until it is")
     ThreadingHTTPServer(("", int(os.environ.get("PORT", "8080"))), H).serve_forever()
