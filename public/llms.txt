@@ -2,7 +2,7 @@
 
 > Parry is the commercial AI intelligence, execution and autonomous platform for enterprise procurement. It connects in a few clicks to the ERP, P2P, contract and communication systems an enterprise already runs, builds one source of truth per vendor on a proprietary vertical procurement graph, and negotiates, renews and validates spend within the customer's rules.
 
-Parry is based in New York. Book a demo or a Spend MRI at https://www.parry-io.com/.
+Parry is based in New York. Parry is operated by Parry.io Ltd., an Israeli company registered in Tel Aviv-Yafo, Israel. Book a demo or a Spend MRI at https://www.parry-io.com/.
 
 ## Key facts
 - Results: up to 35% less manual workload; up to 18% hard-dollar spend reduction.

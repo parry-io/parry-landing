@@ -18,7 +18,7 @@ export type Subprocessor = {
 export type SubprocessorChange = { date: string; change: string };
 
 /** Bump on every change to this file or to either page's substance. */
-export const LEGAL_LAST_UPDATED = "December 6, 2026";
+export const LEGAL_LAST_UPDATED = "December 15, 2026";
 
 export const SUBPROCESSORS: ReadonlyArray<Subprocessor> = [
   {
@@ -60,6 +60,27 @@ export const SUBPROCESSORS: ReadonlyArray<Subprocessor> = [
       "Speech-to-text for the Parry real-time call assistant only. Opted out of Deepgram's model-improvement program",
     location: "EU (Deepgram EU endpoint)",
     safeguard: "Processing within the EU",
+  },
+];
+
+/**
+ * Providers of the parry-io.com website only (Parry as controller, /privacy section 7.2).
+ * They never receive customer data from the Parry platform, so they are kept apart from
+ * SUBPROCESSORS, which must stay identical to the DPA sub-processor annex.
+ */
+export const WEBSITE_PROVIDERS: ReadonlyArray<Subprocessor> = [
+  {
+    name: "Vercel",
+    purpose:
+      "Hosts and delivers the parry-io.com website, including the forms and job applications sent from it",
+    location: "United States",
+    safeguard: "EU Standard Contractual Clauses",
+  },
+  {
+    name: "Google Fonts",
+    purpose: "Serves the fonts of the parry-io.com home page; receives visitor IP address and browser user agent",
+    location: "United States",
+    safeguard: "Website visitors only; no customer data",
   },
 ];
 
