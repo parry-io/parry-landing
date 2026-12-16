@@ -1,11 +1,9 @@
 /**
  * The ONE public sub-processor list and its change log. /trust and /privacy both render from
- * this file, so they cannot disagree again (SCRUM-3053: Unity's security team found /privacy
- * listing AWS Bedrock while /trust did not).
+ * this file, so the two pages cannot disagree.
  *
- * Must match the documents given to customers: the DPA annex sub-processor table (SCRUM-3073),
- * the Security Measures Schedule (TOMs v1.1), the questionnaire answers (SCRUM-3064) and the
- * in-product list in parry-io/parry `backend/app/brain/settings_security.py` (SCRUM-3065).
+ * Must match the documents given to customers (the DPA sub-processor annex, the Security
+ * Measures Schedule and questionnaire answers) and the in-product list in the Parry app.
  * Any change here: add a SUBPROCESSOR_CHANGES entry and bump LEGAL_LAST_UPDATED.
  *
  * Copy rule (founder, 29.11.2026): no em dash characters in page text.
