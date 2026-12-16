@@ -46,4 +46,4 @@ Understand, decide, execute, validate. Then again. Every lap adds new learnings 
 ## Spend MRI: an MRI of your spend
 Thirty minutes, on your own data. Every leak, every lever, every renewal at risk, mapped. Typical findings include SLA credits never claimed, usage outside the commit, one product bought at four prices across business units, an FX clause ignored on EUR invoices, and a new discount threshold 3% away. (Examples are illustrative.)
 
-Book a demo or a Spend MRI: https://www.parry-io.com/ · Parry, New York
+Book a demo or a Spend MRI: https://www.parry-io.com/ · Parry.io Ltd., Tel Aviv · New York

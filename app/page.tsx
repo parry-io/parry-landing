@@ -1,12 +1,12 @@
 import React from "react";
 import BrainBackground from "../components/landing/BrainBackground";
 
-/* ───────── Stealth homepage (SCRUM-1021) ─────────
+/* ───────── Stealth homepage ─────────────────
  * The marketing site is being rebuilt; until it ships, the homepage is a
  * single private-beta screen over a quiet brain-network animation, and the Google user-data disclosure lives at
  * /google-data.
  *
- * ⚠️ BEFORE the SCRUM-297 data-access submission to Google, restore a plain
+ * ⚠️ BEFORE the Google data-access submission to Google, restore a plain
  * one-sentence description of the product under the <h1>. Google reads the
  * homepage's first viewport; a homepage that does not say what the app does
  * is exactly what the 2026-08-04 and 2026-08-09 rejections cited. Suggested

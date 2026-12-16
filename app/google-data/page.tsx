@@ -5,7 +5,7 @@ import GoogleDataSection from "../../components/landing/GoogleDataSection";
 
 /* The Google user-data disclosure (Limited Use) has its own page, linked from the
  * homepage footer. The homepage (public/home.html) describes the product in its first
- * viewport, which the SCRUM-297 data-access submission requires. */
+ * viewport, which the Google data-access submission requires. */
 
 export const metadata: Metadata = {
   title: "How Parry uses Google user data · Parry",
