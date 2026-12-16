@@ -1,7 +1,7 @@
 import React from "react";
 
 import { SiteFooter, SiteNav } from "./SiteChrome";
-import { SUBPROCESSORS, SUBPROCESSOR_CHANGES } from "./subprocessors";
+import { SUBPROCESSORS, SUBPROCESSOR_CHANGES, WEBSITE_PROVIDERS } from "./subprocessors";
 
 /**
  * Shared shell for every standing page (/trust, /sla, /status, /changelog, /careers,
@@ -128,6 +128,22 @@ export function SubprocessorTable() {
   return (
     <Table head={["Sub-processor", "Purpose", "Location", "Transfer safeguard"]}>
       {SUBPROCESSORS.map((s) => (
+        <tr key={s.name}>
+          <TdKey>{s.name}</TdKey>
+          <Td>{s.purpose}</Td>
+          <Td>{s.location}</Td>
+          <Td>{s.safeguard}</Td>
+        </tr>
+      ))}
+    </Table>
+  );
+}
+
+/** Providers of the parry-io.com website only (see /privacy section 7.2). */
+export function WebsiteProviderTable() {
+  return (
+    <Table head={["Provider", "Purpose", "Location", "Transfer safeguard"]}>
+      {WEBSITE_PROVIDERS.map((s) => (
         <tr key={s.name}>
           <TdKey>{s.name}</TdKey>
           <Td>{s.purpose}</Td>

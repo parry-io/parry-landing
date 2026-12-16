@@ -65,6 +65,27 @@ export const SUBPROCESSORS: ReadonlyArray<Subprocessor> = [
   },
 ];
 
+/**
+ * Providers of the parry-io.com website only (Parry as controller, /privacy section 7.2).
+ * They never receive customer data from the Parry platform, so they are kept apart from
+ * SUBPROCESSORS, which must stay identical to the DPA sub-processor annex.
+ */
+export const WEBSITE_PROVIDERS: ReadonlyArray<Subprocessor> = [
+  {
+    name: "Vercel",
+    purpose:
+      "Hosts and delivers the parry-io.com website, including the forms and job applications sent from it",
+    location: "United States",
+    safeguard: "EU Standard Contractual Clauses",
+  },
+  {
+    name: "Google Fonts",
+    purpose: "Serves the fonts of the parry-io.com home page; receives visitor IP address and browser user agent",
+    location: "United States",
+    safeguard: "Website visitors only; no customer data",
+  },
+];
+
 /** Newest first. Public record of every change to the list above. */
 export const SUBPROCESSOR_CHANGES: ReadonlyArray<SubprocessorChange> = [
   {
