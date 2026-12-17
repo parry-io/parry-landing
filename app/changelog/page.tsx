@@ -23,7 +23,7 @@ type Entry = {
  */
 const ENTRIES: Entry[] = [
   {
-    date: "December 13, 2026 (release 0.1.0)",
+    date: "December 14, 2026 (release 0.1.0)",
     items: [
       {
         title: "One reconciliation for every invoice line",
