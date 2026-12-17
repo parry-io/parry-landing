@@ -373,9 +373,9 @@ export default function TrustPage() {
       <Section n="10" title="Incident response">
         <P>
           We maintain a documented incident response plan with a severity model, exercised by
-          tabletop exercise at least annually, most recently in November 2026. We notify affected customers without undue delay,
-          and no later than 72 hours after confirming an incident that affects their data, with the
-          information they need to meet their own obligations. Every incident is followed by a
+          tabletop exercise at least annually, most recently in November 2026. We notify affected customers without undue delay: a first
+          notice within 24 hours of becoming aware of an incident that affects their data, and a full
+          written notice within 48 hours, with the information they need to meet their own obligations. Every incident is followed by a
           review with tracked actions.
         </P>
       </Section>
