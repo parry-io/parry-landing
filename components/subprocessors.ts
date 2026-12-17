@@ -1,11 +1,9 @@
 /**
  * The ONE public sub-processor list and its change log. /trust and /privacy both render from
- * this file, so they cannot disagree again (SCRUM-3053: Unity's security team found /privacy
- * listing AWS Bedrock while /trust did not).
+ * this file, so the two pages cannot disagree.
  *
- * Must match the documents given to customers: the DPA annex sub-processor table (SCRUM-3073),
- * the Security Measures Schedule (TOMs v1.1), the questionnaire answers (SCRUM-3064) and the
- * in-product list in parry-io/parry `backend/app/brain/settings_security.py` (SCRUM-3065).
+ * Must match the documents given to customers (the DPA sub-processor annex, the Security
+ * Measures Schedule and questionnaire answers) and the in-product list in the Parry app.
  * Any change here: add a SUBPROCESSOR_CHANGES entry and bump LEGAL_LAST_UPDATED.
  *
  * Copy rule (founder, 29.11.2026): no em dash characters in page text.
@@ -20,7 +18,7 @@ export type Subprocessor = {
 export type SubprocessorChange = { date: string; change: string };
 
 /** Bump on every change to this file or to either page's substance. */
-export const LEGAL_LAST_UPDATED = "December 6, 2026";
+export const LEGAL_LAST_UPDATED = "December 15, 2026";
 
 export const SUBPROCESSORS: ReadonlyArray<Subprocessor> = [
   {
@@ -62,6 +60,27 @@ export const SUBPROCESSORS: ReadonlyArray<Subprocessor> = [
       "Speech-to-text for the Parry real-time call assistant only. Opted out of Deepgram's model-improvement program",
     location: "EU (Deepgram EU endpoint)",
     safeguard: "Processing within the EU",
+  },
+];
+
+/**
+ * Providers of the parry-io.com website only (Parry as controller, /privacy section 7.2).
+ * They never receive customer data from the Parry platform, so they are kept apart from
+ * SUBPROCESSORS, which must stay identical to the DPA sub-processor annex.
+ */
+export const WEBSITE_PROVIDERS: ReadonlyArray<Subprocessor> = [
+  {
+    name: "Vercel",
+    purpose:
+      "Hosts and delivers the parry-io.com website, including the forms and job applications sent from it",
+    location: "United States",
+    safeguard: "EU Standard Contractual Clauses",
+  },
+  {
+    name: "Google Fonts",
+    purpose: "Serves the fonts of the parry-io.com home page; receives visitor IP address and browser user agent",
+    location: "United States",
+    safeguard: "Website visitors only; no customer data",
   },
 ];
 

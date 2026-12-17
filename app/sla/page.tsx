@@ -16,8 +16,8 @@ export default function SlaPage() {
       title="Service Level Agreement"
       meta={
         <>
-          <Meta label="Effective Date" value="December 6, 2026" />
-          <Meta label="Version" value="1.1" />
+          <Meta label="Effective Date" value="December 17, 2026" />
+          <Meta label="Version" value="1.2" />
           <Meta label="Applies to" value="app.parry-io.com and the Parry API" />
         </>
       }
@@ -78,19 +78,19 @@ export default function SlaPage() {
             support@parry-io.com
           </a>{" "}
           during business hours, 09:00–18:00 Israel Standard Time, Sunday to Thursday, excluding
-          Israeli public holidays. Severity 1 incidents are handled outside those hours.
+          Israeli public holidays. Severity 1 and Severity 2 incidents are handled outside those hours.
         </P>
         <Table head={["Severity", "Definition", "First response", "Update cadence"]}>
           <tr>
             <TdKey>1 · Critical</TdKey>
             <Td>The service is unavailable, or customer data is at risk, for all users</Td>
-            <Td>2 hours, 24×7</Td>
+            <Td>30 minutes, 24×7</Td>
             <Td>Every 4 hours until resolved</Td>
           </tr>
           <tr>
             <TdKey>2 · High</TdKey>
             <Td>A core function is unusable and there is no workaround</Td>
-            <Td>1 business day</Td>
+            <Td>30 minutes, 24×7</Td>
             <Td>Daily</Td>
           </tr>
           <tr>
@@ -118,7 +118,7 @@ export default function SlaPage() {
           administrative contact <strong>by email</strong>. Email is the committed channel.
         </P>
         <Ul>
-          <li>Severity 1 incidents are notified within 30 minutes of confirmation, and Severity 2 incidents within one business day.</li>
+          <li>Severity 1 and Severity 2 incidents are notified within 30 minutes of confirmation.</li>
           <li>Updates follow the cadence in section 3 until the incident is resolved.</li>
           <li>
             A root cause analysis is provided for every Severity 1 incident within five business
@@ -170,6 +170,19 @@ export default function SlaPage() {
           at least 30 days&rsquo; notice by email before it takes effect. The version and effective
           date at the top of this page always reflect the current agreement.
         </P>
+        <H3>Version history</H3>
+        <Ul>
+          <li>
+            <strong>1.2</strong> (December 17, 2026): the first response to Severity 1 and Severity
+            2 incidents is 30 minutes, 24×7 (was 2 hours for Severity 1 and one business day for
+            Severity 2), and Severity 2 incidents are notified within 30 minutes of confirmation,
+            like Severity 1 (was one business day). No commitment was reduced.
+          </li>
+          <li>
+            <strong>1.1</strong> (December 6, 2026): backup retention stated as 30 days of
+            automated daily backups, matching the data processing agreement.
+          </li>
+        </Ul>
       </Section>
     </DocPage>
   );

@@ -50,7 +50,7 @@ export function SiteNav() {
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <span>Parry · New York · © {new Date().getFullYear()}</span>
+      <span>Parry.io Ltd. · Tel Aviv · New York · © {new Date().getFullYear()}</span>
       <span className="site-footer-links">
         {FOOTER_LINKS.map(([href, label]) => (
           <a key={href} href={href}>

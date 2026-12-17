@@ -23,6 +23,46 @@ type Entry = {
  */
 const ENTRIES: Entry[] = [
   {
+    date: "December 14, 2026 (release 0.1.0)",
+    items: [
+      {
+        title: "One reconciliation for every invoice line",
+        body:
+          "Every invoice line now goes through the same reconciliation against the contract that governs it. Each billed line has exactly one owner, so no total counts the same charge twice, printed discounts count toward an invoice's line total, and a decision states only the amount it questions.",
+      },
+      {
+        title: "Answers in chat come from your records, to the cent",
+        body:
+          "Chat reads figures from the stored values of a contract or invoice, never from an identifier that happens to contain digits. What is open on each invoice is shown exactly, and Parry searches your records before it says something is not on file.",
+      },
+      {
+        title: "Renewals are asked, not assumed",
+        body:
+          "When a renewal clause could not be read, Parry asks about it instead of stating that the agreement has ended.",
+      },
+      {
+        title: "Requests and the saving plan",
+        body:
+          "Requesters can open a purchasing request in chat and get answers from the records of the supplier and its related companies. Your own rules and approval workflows apply to each request, quotes are gathered before an order, and a mailbox can be connected so supplier correspondence lands in the request.",
+      },
+      {
+        title: "Verified drafts for open findings",
+        body:
+          "For an open finding, Parry drafts the supplier email, the internal email or the Slack message, and every figure in the draft is checked against the record before you see it.",
+      },
+      {
+        title: "Corrections that stick",
+        body:
+          "A reviewer's correction (supplier, document type, parent agreement or a conflict) is kept and applied wherever that record is used, and a correction written in plain words is turned into a proposed change you confirm.",
+      },
+      {
+        title: "Better reading of scanned and long documents",
+        body:
+          "Scanned pages, invoice headers and tables that continue across pages are read more reliably, and highlights in the document viewer land on the right words, including on rotated pages.",
+      },
+    ],
+  },
+  {
     date: "August 14, 2026",
     items: [
       {
@@ -97,7 +137,7 @@ export default function ChangelogPage() {
       title="Changelog"
       meta={
         <>
-          <Meta label="Last Updated" value="August 16, 2026" />
+          <Meta label="Last Updated" value="December 17, 2026" />
           <Meta label="Scope" value="Customer-visible changes to the Parry platform" />
         </>
       }

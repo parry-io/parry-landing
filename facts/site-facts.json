@@ -1,0 +1,74 @@
+{
+  "_about": "One place for the numbers the public site promises. tests/facts.test.mjs fails if a page stops stating a fact, or states a contradicting one. A fact changes here first, with the decision that changed it; the site follows. Facts only ever get stricter: never weaken a promise to make this file pass. `enforced_in` names where the promise is built (other repositories), for the reader; this repository's CI cannot read them.",
+  "facts": [
+    {
+      "id": "incident-notice",
+      "value": "first notice within 24 hours of becoming aware, full written notice within 48 hours",
+      "decided": "16.12.2026 (U-128)",
+      "pages": {
+        "app/trust/page.tsx": ["first notice within 24 hours of becoming aware", "written notice within 48 hours"]
+      },
+      "never": {
+        "app/trust/page.tsx": ["no later than 72 hours"]
+      },
+      "enforced_in": "parry docs/compliance incident runbook (48h written)"
+    },
+    {
+      "id": "sev12-response",
+      "value": "Severity 1 and 2: first response and notice within 30 minutes, 24x7",
+      "decided": "16.12.2026 (U-222)",
+      "pages": {
+        "app/sla/page.tsx": ["30 minutes, 24×7", "Severity 1 and Severity 2 incidents are notified within 30 minutes of confirmation"],
+        "app/status/page.tsx": ["within 30 minutes of confirmation for Severity 1 and 2"]
+      },
+      "never": {
+        "app/sla/page.tsx": ["Severity 2 incidents within one business day", "2 hours, 24×7"]
+      },
+      "enforced_in": "parry-infra modules/parry-platform/monitoring.tf (sev1/sev2 page channels)"
+    },
+    {
+      "id": "uptime",
+      "value": "99.5% monthly uptime",
+      "pages": { "app/sla/page.tsx": ["Monthly Uptime Percentage of at least 99.5%"] },
+      "enforced_in": "parry-infra modules/parry-platform/monitoring.tf (uptime checks, sev1 alerts)"
+    },
+    {
+      "id": "recovery-objectives",
+      "value": "RPO 5 minutes; RTO 1 hour database, 2 hours platform",
+      "decided": "16.12.2026 (U-222)",
+      "pages": {
+        "app/sla/page.tsx": ["5 minutes, with continuous point-in-time recovery", "1 hour to restore the database; 2 hours to restore the core platform"],
+        "app/trust/page.tsx": ["5 minutes of data (RPO)"]
+      },
+      "enforced_in": "parry-infra runbooks (U-026 PITR drill), Cloud SQL PITR 7 days"
+    },
+    {
+      "id": "backup-retention",
+      "value": "30 days",
+      "decided": "16.12.2026 (U-222)",
+      "pages": {
+        "app/sla/page.tsx": ["30 days of automated daily backups"],
+        "app/trust/page.tsx": ["retained for 30 days"]
+      },
+      "never": {
+        "app/sla/page.tsx": ["35 days"],
+        "app/trust/page.tsx": ["35 days"]
+      },
+      "enforced_in": "parry-infra Cloud SQL backup retention 30, backup vault"
+    },
+    {
+      "id": "tls",
+      "value": "TLS 1.3 in transit, HSTS preload",
+      "pages": {
+        "app/trust/page.tsx": ["TLS 1.3, with HSTS preload"],
+        "next.config.ts": ["max-age=63072000; includeSubDomains; preload"]
+      },
+      "enforced_in": "parry-infra parry-app/envs/dev/edge.tf (min_tls_version = TLS_1_3, RESTRICTED profile; dev LB, applied by Tomer)"
+    },
+    {
+      "id": "sla-version",
+      "value": "1.2",
+      "pages": { "app/sla/page.tsx": ["<Meta label=\"Version\" value=\"1.2\" />", "<strong>1.2</strong>"] }
+    }
+  ]
+}
