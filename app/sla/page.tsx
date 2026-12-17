@@ -78,19 +78,19 @@ export default function SlaPage() {
             support@parry-io.com
           </a>{" "}
           during business hours, 09:00–18:00 Israel Standard Time, Sunday to Thursday, excluding
-          Israeli public holidays. Severity 1 incidents are handled outside those hours.
+          Israeli public holidays. Severity 1 and Severity 2 incidents are handled outside those hours.
         </P>
         <Table head={["Severity", "Definition", "First response", "Update cadence"]}>
           <tr>
             <TdKey>1 · Critical</TdKey>
             <Td>The service is unavailable, or customer data is at risk, for all users</Td>
-            <Td>2 hours, 24×7</Td>
+            <Td>30 minutes, 24×7</Td>
             <Td>Every 4 hours until resolved</Td>
           </tr>
           <tr>
             <TdKey>2 · High</TdKey>
             <Td>A core function is unusable and there is no workaround</Td>
-            <Td>1 business day</Td>
+            <Td>30 minutes, 24×7</Td>
             <Td>Daily</Td>
           </tr>
           <tr>
@@ -118,7 +118,7 @@ export default function SlaPage() {
           administrative contact <strong>by email</strong>. Email is the committed channel.
         </P>
         <Ul>
-          <li>Severity 1 incidents are notified within 30 minutes of confirmation, and Severity 2 incidents within one business day.</li>
+          <li>Severity 1 and Severity 2 incidents are notified within 30 minutes of confirmation.</li>
           <li>Updates follow the cadence in section 3 until the incident is resolved.</li>
           <li>
             A root cause analysis is provided for every Severity 1 incident within five business
