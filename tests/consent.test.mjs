@@ -106,7 +106,8 @@ test("accept: trackers load and the queued events are sent", () => {
   const scriptHosts = net
     .filter((n) => n.startsWith("script:"))
     .map((n) => new URL(n.slice("script:".length)).hostname);
-  assert.ok(scriptHosts.includes("www.googletagmanager.com"), net.join(", "));
+  const GTM_HOST = "www.googletagmanager.com";
+  assert.ok(scriptHosts.some((h) => h === GTM_HOST), net.join(", "));
 });
 
 test("advertising consent is never granted, whatever the visitor picks", () => {
