@@ -1,0 +1,10 @@
+{
+  "uptime": "99.9919%",
+  "windowStart": "8 August 2026",
+  "windowEnd": "16 August 2026",
+  "monitor": "external HTTP check against app.parry-io.com every 5 minutes, SSL validated",
+  "source": {
+    "kind": "external-monitor",
+    "note": "Figure carried over from the external monitor that ran from 8 August 2026. scripts/status-from-uptime.mjs replaces this file from the Cloud Monitoring uptime check on the production host (check_passed) once that check exists; until then it is not regenerated."
+  }
+}

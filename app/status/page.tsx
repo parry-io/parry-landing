@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { DocPage, Meta, Section, P, Ul, Table, Td, TdKey } from "@/components/DocPage";
+import measured from "./measured.json";
 
 export const metadata: Metadata = {
   title: "System Status · Parry",
@@ -20,16 +21,16 @@ export const metadata: Metadata = {
  * states the commitment, the last measured figure with its measurement window,
  * and the incident record, updated when either changes.
  *
+ * The measured figure comes from ./measured.json, which
+ * scripts/status-from-uptime.mjs (U-032) regenerates from the Cloud Monitoring
+ * uptime check on the production host (metric uptime_check/check_passed). Its
+ * `source` field names the exact data source of the figure shown.
+ *
  * Email is the committed notification channel (see /sla §4). This page is a
  * public record, not the alerting mechanism, and it says so.
  */
 
-const MEASURED = {
-  uptime: "99.9919%",
-  windowStart: "8 August 2026",
-  windowEnd: "16 August 2026",
-  monitor: "external HTTP check against app.parry-io.com every 5 minutes, SSL validated",
-};
+const MEASURED: { uptime: string; windowStart: string; windowEnd: string; monitor: string } = measured;
 
 type Incident = {
   date: string;
