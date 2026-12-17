@@ -70,7 +70,11 @@ const jsonLd = {
       url: "https://www.parry-io.com/",
       logo: "https://www.parry-io.com/brand/parry-symbol.png",
       description: DESCRIPTION,
-      address: { "@type": "PostalAddress", addressLocality: "New York", addressCountry: "US" },
+      legalName: "Parry.io Ltd.",
+      address: [
+        { "@type": "PostalAddress", streetAddress: "Ein Harod 4/2", addressLocality: "Tel Aviv-Yafo", addressCountry: "IL" },
+        { "@type": "PostalAddress", addressLocality: "New York", addressCountry: "US" },
+      ],
     },
     {
       "@type": "WebSite",

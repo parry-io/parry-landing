@@ -61,7 +61,7 @@ export default function HeroSection() {
             style={{ y: headlineY, opacity: headlineOpacity }}
             className="text-center mx-auto max-w-[1040px] text-[clamp(2.6rem,7vw,6rem)] leading-[1.02] tracking-tight font-medium text-[var(--fg)]"
           >
-            {/* SCRUM-297 — the product name leads the H1, and that is not a
+            {/* The product name leads the H1, and that is not a
                 style choice.
 
                 Google rejected this domain for OAuth branding verification

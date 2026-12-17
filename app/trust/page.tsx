@@ -12,6 +12,7 @@ import {
   TdKey,
   SubprocessorTable,
   SubprocessorChanges,
+  WebsiteProviderTable,
 } from "@/components/DocPage";
 import { LEGAL_LAST_UPDATED } from "@/components/subprocessors";
 
@@ -326,6 +327,16 @@ export default function TrustPage() {
         </P>
         <H3>Changes to this list</H3>
         <SubprocessorChanges />
+        <H3>Website providers</H3>
+        <P>
+          The parry-io.com website, where Parry is the controller, also uses the providers below.
+          They receive no customer data from the Parry platform. Details are in section 7.2 of the{" "}
+          <a className={A} href="/privacy">
+            Privacy Policy
+          </a>
+          .
+        </P>
+        <WebsiteProviderTable />
       </Section>
 
       <Section n="8" title="Compliance">
