@@ -103,7 +103,10 @@ test("accept: trackers load and the queued events are sent", () => {
   assert.deepEqual(net, []);
   ctx.parryConsent("all");
   assert.ok(net.some((n) => n.startsWith("beacon:/api/e")), net.join(", "));
-  assert.ok(net.some((n) => n.includes("googletagmanager.com")), net.join(", "));
+  const scriptHosts = net
+    .filter((n) => n.startsWith("script:"))
+    .map((n) => new URL(n.slice("script:".length)).hostname);
+  assert.ok(scriptHosts.includes("www.googletagmanager.com"), net.join(", "));
 });
 
 test("advertising consent is never granted, whatever the visitor picks", () => {
