@@ -63,7 +63,7 @@
         "app/trust/page.tsx": ["TLS 1.3, with HSTS preload"],
         "next.config.ts": ["max-age=63072000; includeSubDomains; preload"]
       },
-      "enforced_in": "parry-infra parry-app/envs/dev/edge.tf (min_tls_version; TLS 1.3 once every inbound caller is proven)"
+      "enforced_in": "parry-infra parry-app/envs/dev/edge.tf (min_tls_version = TLS_1_3, RESTRICTED profile; dev LB, applied by Tomer)"
     },
     {
       "id": "sla-version",
