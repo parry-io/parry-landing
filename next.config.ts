@@ -25,6 +25,19 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  // HSTS preload (U-033): the apex must answer HTTPS itself, with the full HSTS header, and
+  // redirect to www permanently. Vercel's own domain-level apex redirect sends a bare
+  // `max-age` header and a 307, which hstspreload.org rejects; this redirect runs inside the
+  // app, so the `headers()` below (includeSubDomains; preload) apply to it too. Needs the
+  // apex assigned to this project without a Vercel domain redirect (PR body).
+  redirects: async () => [
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "parry-io.com" }],
+      destination: "https://www.parry-io.com/:path*",
+      permanent: true,
+    },
+  ],
   rewrites: async () => ({
     beforeFiles: [
       { source: "/", destination: "/home.html" },
